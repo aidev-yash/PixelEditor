@@ -1,8 +1,7 @@
-import type { Metadata, Viewport } from 'next';
+import type { Metadata } from 'next';
 import { IBM_Plex_Mono, IBM_Plex_Sans, Instrument_Serif } from 'next/font/google';
 import type { ReactNode } from 'react';
 import './globals.css';
-import { BackgroundParticles } from '@/components/layout/BackgroundParticles';
 import { JsonLd } from '@/components/layout/JsonLd';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
@@ -104,13 +103,17 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f5f6f7' },
-    { media: '(prefers-color-scheme: dark)', color: '#0b0f15' },
-  ],
-  colorScheme: 'light dark',
-};
+// Run before first paint, including on direct visits to individual tools.
+const themeInit = `(function(){
+  var theme = 'light';
+  try {
+    if (localStorage.getItem('pixeleditor.theme') === 'dark') theme = 'dark';
+  } catch (_) {}
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.classList.toggle('dark', theme === 'dark');
+  document.querySelector('meta[name="theme-color"]').content =
+    theme === 'dark' ? '#0b0f15' : '#f5f6f7';
+})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -120,15 +123,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${sans.variable} ${mono.variable} ${display.variable}`}
     >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var s=localStorage.getItem('pixeleditor-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&d)){document.documentElement.classList.add('dark');document.documentElement.setAttribute('data-theme','dark')}else{document.documentElement.classList.remove('dark');document.documentElement.setAttribute('data-theme','light')}}catch(e){}})()`,
-          }}
-        />
+        <meta name="theme-color" content="#f5f6f7" />
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
       <body className="relative min-h-screen bg-paper font-sans text-ink antialiased">
-        <BackgroundParticles />
-
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:border focus:border-instrument focus:bg-surface focus:px-4 focus:py-2 focus:text-sm"

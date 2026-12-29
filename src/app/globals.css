@@ -4,9 +4,10 @@
 
 /* ------------------------------------------------------------------ *
  * Design tokens — Instrument Panel (workspace) + Editorial (content)
- * Light theme only. Every text pair below clears 4.5:1 on its surface.
+ * Light by default. Every text pair below clears 4.5:1 on its surface.
  * ------------------------------------------------------------------ */
 :root {
+  color-scheme: light;
   --ink: #0f1419;
   --ink-muted: #59636f;
   --paper: #f5f6f7;
@@ -32,30 +33,10 @@
   }
 }
 
-/* System Dark Mode (active when user prefers dark and hasn't explicitly set light) */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --ink: #f1f5f9;
-    --ink-muted: #94a3b8;
-    --paper: #0b0f15;
-    --surface: #121822;
-    --rule: #232d3d;
-    --instrument: #202b3b;
-
-    --signal: #5364f8;
-    --signal-soft: #161e38;
-    --local: #22c55e;
-    --local-soft: #0d281a;
-    --caution: #f59e0b;
-    --caution-soft: #2a1e0b;
-    --danger: #f87171;
-    --danger-soft: #2e1215;
-  }
-}
-
 /* Explicit Dark Mode override */
 .dark,
 [data-theme='dark'] {
+  color-scheme: dark;
   --ink: #f1f5f9;
   --ink-muted: #94a3b8;
   --paper: #0b0f15;
@@ -63,7 +44,7 @@
   --rule: #232d3d;
   --instrument: #202b3b;
 
-  --signal: #5364f8;
+  --signal: #879bff;
   --signal-soft: #161e38;
   --local: #22c55e;
   --local-soft: #0d281a;
@@ -136,21 +117,15 @@ input[type='number'],
     linear-gradient(-45deg, transparent 75%, #1c2635 75%);
 }
 
-/* Content reveal — subtle 14px rise + soft fade, first view only, staggered by the
-   --reveal-delay custom property. Uses cubic-bezier for a natural editorial ease-out. */
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
-}
-
-.reveal[data-revealed='true'] {
-  opacity: 1;
-  transform: none;
+/* Keep guides readable even before hydration or if scripts fail. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal[data-revealed='true'] {
+    animation: guide-enter 240ms ease-out var(--reveal-delay, 0ms) backwards;
+  }
+  @keyframes guide-enter {
+    from { transform: translateY(4px); opacity: .94; }
+    to { transform: none; opacity: 1; }
+  }
 }
 
 /* Tool card micro-elevation on hover */
@@ -234,4 +209,170 @@ input[type='number'],
 
 .prose-editorial li {
   margin-bottom: 0.4rem;
+}
+
+/* A shared photo workspace keeps controls and export in one reading order. */
+.edit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  grid-template-areas: "settings preview";
+  gap: 24px;
+  padding: 20px;
+}
+.edit-settings { grid-area: settings; min-width: 0; }
+.edit-preview { grid-area: preview; min-width: 0; }
+.edit-settings > * + *, .edit-settings details > * + * { margin-top: 12px; }
+.edit-settings summary {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+.edit-settings input[type=number] { font-size: 16px; min-height: 42px; }
+.edit-settings fieldset { min-width: 0; }
+.edit-settings fieldset label span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 2px;
+  min-height: 44px;
+  font-size: 13px;
+}
+.edit-settings input[type=checkbox] { accent-color: var(--signal); width: 18px; height: 18px; margin-top: 12px; }
+.edit-settings input[type=checkbox] + label { cursor: pointer; padding: 11px 0; }
+.edit-result {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  border-top: 1px solid var(--rule);
+  padding: 12px 20px;
+  background: var(--surface);
+}
+.photo-editor .change-photo { background: transparent; border: 0; padding: 0; }
+.photo-editor .change-photo p, .photo-editor .change-photo svg { display: none; }
+.photo-editor .change-photo label {
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  padding: 0 6px;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.change-photo:focus-within label { outline: 2px solid var(--signal); }
+.compare-buttons { display: none; }
+@media (max-width: 959px) {
+  .edit-grid { grid-template-columns: minmax(0,1fr); grid-template-areas: "preview" "settings"; gap: 12px; padding: 12px; }
+  .edit-settings > * + * { margin-top: 8px; }
+  .edit-result {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    padding: 10px 12px max(10px, env(safe-area-inset-bottom));
+  }
+  .photo-editor :is(input, button, summary) { scroll-margin-block: 72px 100px; }
+  .photo-editor:has(input[type=number]:focus) .edit-result { position: static; }
+}
+@media (max-width: 639px) {
+  .tool-page:has(.photo-editor) { padding: 12px 12px 0; }
+  .tool-page:has(.photo-editor) > header p { display: none; }
+  .tool-page:has(.photo-editor) > header h1 { font-size: 30px; }
+  .tool-page:has(.photo-editor) > div:has(> .photo-editor) { margin-top: 12px; }
+  .comparison { display: flex; flex-direction: column; gap: 0; }
+  .comparison[data-view=original] > :nth-child(3),
+  .comparison[data-view=result] > :nth-child(2) { display: none; }
+  .comparison figure > div { min-height: 0; height: clamp(110px, 19svh, 180px); padding: 6px; }
+  .comparison figure img { max-height: 100%; }
+  .comparison figcaption { justify-content: center; padding: 5px; }
+  .comparison figcaption span:first-child { display: none; }
+  .compare-buttons { order: 2; display: grid; grid-template-columns: 1fr 1fr; }
+  .compare-buttons button { min-height: 44px; font-size: 14px; border-bottom: 2px solid var(--rule); }
+  .compare-buttons button[aria-pressed=true] { border-color: var(--signal); font-weight: 600; }
+  .compare-buttons button:disabled { opacity: .55; }
+  .edit-settings > * + * { margin-top: 6px; }
+  .edit-settings summary { font-size: 13px; }
+  .edit-result button { padding-inline: 10px; }
+}
+@media (max-width: 380px) {
+  :is(header, .tool-page) { --shell-x: 12px; }
+  header.sticky > div > nav a { padding-inline: 4px; white-space: nowrap; }
+  header > div > a.group { gap: 6px; }
+  header.sticky > div > nav > div { margin-left: 0; padding-left: 2px; }
+  .photo-editor .change-photo label { font-size: 13px; }
+}
+
+.comparison figure { display: flex; flex-direction: column; }
+.comparison figure > div { flex-grow: 1; }
+@media (max-width: 639px) {
+  .edit-settings > p.text-ink-muted { line-height: 1.25; }
+  .edit-settings > details summary { padding-block: 10px; }
+  .comparison figure > div { height: clamp(100px, 17svh, 175px); }
+}
+
+@media (max-width: 349px) {
+  header.sticky > div > nav { font-size: 13px; gap: 1px; }
+  header.sticky > div > nav a { font-size: inherit; }
+  .edit-result button { padding-inline: 7px; font-size: 13px; }
+}
+@media (max-width: 639px) and (max-height: 660px) {
+  /* Avoid covering the numeric fields with the export bar on short phones. */
+  .photo-editor .edit-result { position: static; }
+  .comparison figure > div { height: 90px; }
+}
+
+/* Extra links appear under the editor controls once an image is loaded. */
+.extra-menu > summary {
+  cursor: pointer;
+  border-top: 1px solid var(--rule);
+  padding-block: 12px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.extra-menu > nav { padding-bottom: 12px; }
+.edit-settings details.extra-menu { margin-top: 0; }
+.edit-settings details.extra-menu > nav { margin-top: 0; }
+.theme-toggle { -webkit-tap-highlight-color: transparent; }
+.theme-toggle:focus-visible { border-radius: 50%; }
+.extra-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 32rem;
+  gap: 6px;
+}
+.extra-grid.size-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.extra-grid a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 5px 3px;
+  border: 1px solid var(--rule);
+  font-size: 13px;
+  line-height: 1.25;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.extra-grid:not(.size-grid) a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.extra-grid a:is(:hover, :focus-visible) {
+  color: var(--signal);
+  border-color: var(--signal);
+  background: var(--signal-soft);
+}
+@media (pointer: fine) {
+  .extra-grid a { min-height: 36px; }
+}
+.extra-workspace input, .extra-workspace select { min-width: 0; font-size: 16px; }
+.extra-workspace select { color: var(--ink); background: var(--surface); }
+.extra-workspace input[type=range] { accent-color: var(--signal); min-height: 40px; }
+.extra-workspace .change-photo { padding: 0; border: 0; }
+.extra-workspace .change-photo p { display: none; }
+.extra-workspace .change-photo label { min-height: 44px; }
+.extra-workspace .change-photo:focus-within { outline-offset: 2px; }
+@media (max-width: 380px) {
+  .prose-editorial table { font-size: 12px; }
 }

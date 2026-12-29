@@ -1,4 +1,4 @@
-# LocalPixel
+# PixelEditor
 
 Privacy-first image tools that run entirely in the visitor's browser. Fourteen
 single-purpose tools — resize, crop, rotate/flip, compress, five format
@@ -9,6 +9,12 @@ No backend. No uploads. No accounts. No cookies. No analytics. No third-party
 requests.
 
 ---
+
+## PixelEditor v2
+
+The 14 main tools now include 23 additional task pages for file-size limits, signatures, application photos and print dimensions. The site exports 42 sitemap pages and a custom 404. The dimensions checker compares multiple local files against optional width, height, format and file-size requirements.
+
+Download the [compression benchmark](public/compression-benchmark.csv) for all 320 JPEG test cases. These results describe the test samples only. Always check the current application instructions before submitting an image.
 
 ## Quick start
 
@@ -86,10 +92,10 @@ src/
     page.tsx                homepage (WebSite + FAQPage JSON-LD)
     <tool-slug>/page.tsx    14 tool pages, one per route
     about|terms|privacy|cookies/page.tsx
-    sitemap.ts robots.ts not-found.tsx
+    robots.ts not-found.tsx
     globals.css             design tokens + editorial prose rules
   components/
-    layout/                 header, footer, breadcrumbs, tool switcher, JSON-LD
+    layout/                 header, footer, tool switcher, JSON-LD
     content/                ToolPage, LegalPage, Section, Faq, RelatedTools, …
     tools/                  the workspaces (all 'use client') + shared controls
   lib/

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BenefitList, DefinitionList, LimitList, Section, Steps } from '@/components/content/Section';
+import { DefinitionList, LimitList, Section, Steps } from '@/components/content/Section';
 import { ToolPage } from '@/components/content/ToolPage';
 import { ConvertTool } from '@/components/tools/ConvertTool';
 import { toolMetadata, type FaqItem } from '@/lib/seo';
@@ -20,12 +20,12 @@ const FEATURES = [
 
 const FAQ: FaqItem[] = [
   {
-    q: 'How much smaller will the WebP be?',
-    a: 'For photographs at the same visible quality, typically 25 to 35 percent smaller than the JPG. The exact figure depends on the picture and on how hard the JPG was already compressed; a JPG saved at quality 60 has less left to give than one saved at 95. The readout shows the real number for your file rather than an average.',
+    q: 'How do I decide which copy to keep?',
+    a: 'Compare both files at the size they will appear on the page. Keep a smaller WebP only if the details look good and the destination supports it.',
   },
   {
-    q: 'What quality should I use for JPG to WebP?',
-    a: 'WebP quality numbers do not map one-to-one onto JPEG quality numbers, but 80 to 90 is a safe range for photographs going on a website. The default here is 88. Drag the slider and watch the size — the visual difference between 80 and 90 is small; the byte difference is not.',
+    q: 'What quality should I use?',
+    a: 'Start at the default and move the slider in small steps. A quality number in WebP does not correspond to the same number in JPG.',
   },
   {
     q: 'Which browsers and apps can open WebP?',
@@ -60,19 +60,14 @@ export default function JpgToWebpPage() {
       faq={FAQ}
       relatedIntro="WebP is one option among several for page weight. These pages cover the others."
     >
-      <Section id="overview" eyebrow="Overview" title="The same picture in fewer bytes">
-        <p>
-          WebP is a newer format than JPEG with a better compressor behind it. At the quality
-          levels websites actually use, it stores the same photograph in roughly a quarter to a
-          third fewer bytes — which is why page-speed audits keep suggesting it. This page
-          converts one JPG at a time, shows you the before and after sizes so you can see the
-          saving on your own file, and lets you adjust the quality until you are happy with the
-          trade.
-        </p>
-        <p>
-          The encoding uses your browser’s own WebP encoder, which is checked before the option
-          is offered. Nothing is uploaded, and the size you see is the size you download.
-        </p>
+      <Section id="overview" eyebrow="Overview" title="Is WebP always smaller than JPG?">
+        <p>The answer depends on the picture and quality setting. Compare the byte counts and look at hair, lettering and fine edges. Keep the JPG if it looks cleaner or is already smaller.</p>
+        <p>Starting with a transparent file? Use <Link href="/png-to-webp/">PNG to WebP</Link>. If the destination rejects WebP, <Link href="/webp-to-jpg/">save a JPG</Link> or reuse your original.</p>
+      </Section>
+
+      <Section id="example" eyebrow="Tested example" title="Compare a small illustration">
+        <p>In Chromium, an 800 × 1280 JPG illustration went from 29,443 bytes to 9,338 bytes as WebP at the default settings. Photos with busy backgrounds can behave differently.</p>
+        <p><Link href="/batch-image-converter/">Convert a group of images to WebP.</Link></p>
       </Section>
 
       <Section id="how-it-works" eyebrow="How it works" title="What the converter does">
@@ -144,79 +139,6 @@ export default function JpgToWebpPage() {
             'Images over roughly 100 megapixels are refused because the canvas cannot usually be allocated.',
           ]}
         />
-      </Section>
-
-      <Section id="example" eyebrow="Worked example" title="A 620 KB hero image to WebP for a landing page">
-        <p>
-          A 1920 × 1080 JPG exported at quality 85 weighs around 620 KB. Dropped here at the
-          default quality of 88 it typically comes out between 380 KB and 450 KB with no
-          difference a visitor would notice. Pulling the slider to 80 usually gets it under 350 KB;
-          the readout shows the exact figure for your file at each step.
-        </p>
-        <p>
-          When you have a whole folder of hero images, the{' '}
-          <Link href="/batch-image-converter/" className="text-signal underline underline-offset-2">
-            batch converter
-          </Link>{' '}
-          applies one quality setting to all of them and returns a ZIP. And if you need the WebP
-          to hit a specific byte budget, the{' '}
-          <Link href="/image-compressor/" className="text-signal underline underline-offset-2">
-            compressor
-          </Link>{' '}
-          can search for it with WebP as the output.
-        </p>
-      </Section>
-
-      <Section id="why" eyebrow="Why use this" title="Why convert here">
-        <BenefitList
-          items={[
-            {
-              title: 'See the saving before you commit',
-              detail:
-                'The before and after sizes are both real encoded byte counts, updated as you move the quality slider.',
-            },
-            {
-              title: 'Encoder verified, not assumed',
-              detail:
-                'The WebP option is only offered after the browser passes a real encode test, so you never download a file that is secretly a PNG.',
-            },
-            {
-              title: 'No upload',
-              detail:
-                'A single conversion finishes in the time an upload would still be showing a progress bar.',
-            },
-            {
-              title: 'Side-by-side preview',
-              detail:
-                'Original and WebP sit next to each other so you can judge quality with your own eyes rather than trusting a number.',
-            },
-            {
-              title: 'Honest when it grows',
-              detail:
-                'If the WebP comes out larger — a heavily compressed source, or lossless mode on a photo — the readout says so.',
-            },
-            {
-              title: 'No account, no watermark',
-              detail: 'Nothing gates the download and nothing is added to the image.',
-            },
-          ]}
-        />
-      </Section>
-
-      <Section id="privacy" eyebrow="Privacy" title="What happens to the JPG">
-        <p>
-          It is decoded in this tab and encoded as WebP on your device. No upload request is made
-          to convert it, nothing is stored in local storage or a cache, and the decoded pixels are
-          released when you load another file or close the page.
-        </p>
-        <p>
-          The page sets no cookies and loads no analytics. Like any web page it is delivered by a
-          server that can log the page request itself; the{' '}
-          <Link href="/privacy/" className="text-signal underline underline-offset-2">
-            Privacy Policy
-          </Link>{' '}
-          describes what that covers.
-        </p>
       </Section>
     </ToolPage>
   );

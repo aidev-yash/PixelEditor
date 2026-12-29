@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { BRAND, SITE_URL, TAGLINE, absoluteUrl } from '@/lib/site';
+import { BRAND, SITE_ALIASES, SITE_URL, TAGLINE, absoluteUrl } from '@/lib/site';
 import type { ToolMeta } from '@/lib/tools';
 
 export interface FaqItem {
@@ -14,18 +14,16 @@ interface PageMetaInput {
   description: string;
   /** Route with leading and trailing slash, e.g. '/image-resizer/'. */
   path: string;
-  keywords?: string[];
   type?: 'website' | 'article';
 }
 
-export function pageMetadata({ title, description, path, keywords, type = 'website' }: PageMetaInput): Metadata {
+export function pageMetadata({ title, description, path, type = 'website' }: PageMetaInput): Metadata {
   const url = absoluteUrl(path);
   const ogImageUrl = absoluteUrl('/og-image.png');
 
   return {
     title,
     description,
-    keywords,
     alternates: { canonical: url },
     openGraph: {
       type,
@@ -38,7 +36,7 @@ export function pageMetadata({ title, description, path, keywords, type = 'websi
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: `${BRAND} — ${title}`,
+          alt: `${BRAND} — ${TAGLINE}`,
         },
       ],
     },
@@ -66,7 +64,6 @@ export function toolMetadata(tool: ToolMeta): Metadata {
   return pageMetadata({
     title: tool.title,
     description: tool.description,
-    keywords: tool.keywords,
     path: `/${tool.slug}/`,
   });
 }
@@ -77,7 +74,6 @@ const PUBLISHER = {
   '@type': 'Organization',
   '@id': `${SITE_URL}/#organization`,
   name: BRAND,
-  alternateName: ['PixelEditor Online', 'PixelEditor Image Tools'],
   url: `${SITE_URL}/`,
   logo: {
     '@type': 'ImageObject',
@@ -94,7 +90,7 @@ export function websiteJsonLd() {
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
     name: BRAND,
-    alternateName: ['PixelEditor', 'PixelEditor Image Tools'],
+    alternateName: SITE_ALIASES,
     url: `${SITE_URL}/`,
     description:
       'Free browser-based image tools for resizing, cropping, compressing and converting images without uploading them.',
@@ -113,17 +109,15 @@ export function organizationJsonLd() {
 export function softwareApplicationJsonLd(tool: ToolMeta, featureList: string[]) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
+    '@type': 'WebApplication',
     name: `${tool.h1} — ${BRAND}`,
     url: absoluteUrl(`/${tool.slug}/`),
     description: tool.description,
     applicationCategory: 'MultimediaApplication',
     applicationSubCategory: 'Image editing',
-    operatingSystem: 'Any modern web browser (Chrome, Firefox, Safari, Edge)',
     browserRequirements: 'Requires JavaScript. Runs client-side in modern web browsers.',
     isAccessibleForFree: true,
-    image: absoluteUrl('/favicon.svg'),
-    screenshot: absoluteUrl('/og-image.png'),
+    image: absoluteUrl('/icon-512.png'),
     featureList,
     offers: {
       '@type': 'Offer',
@@ -169,7 +163,7 @@ export function aboutPageJsonLd() {
     name: `About ${BRAND}`,
     url: absoluteUrl('/about/'),
     description:
-      'Why PixelEditor processes images in your browser instead of on a server, how the tools are built, what we claim and what we deliberately do not claim.',
+      'Learn who maintains PixelEditor, how the 14 tools process images in your browser, and which limits depend on your device.',
     mainEntity: organizationJsonLd(),
     inLanguage: 'en',
   };

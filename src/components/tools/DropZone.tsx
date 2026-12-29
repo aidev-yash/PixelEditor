@@ -8,6 +8,7 @@ interface DropZoneProps {
   multiple?: boolean;
   /** Visible call to action. */
   label?: string;
+  compactLabel?: string;
   hint?: string;
   /** Slim variant used once a file is already loaded. */
   compact?: boolean;
@@ -25,6 +26,7 @@ export function DropZone({
   label,
   hint,
   compact = false,
+  compactLabel = 'Change photo',
   disabled = false,
 }: DropZoneProps) {
   const inputId = useId();
@@ -68,6 +70,7 @@ export function DropZone({
       }}
       className={[
         'relative border border-dashed text-center transition-colors',
+        compact && !multiple ? 'change-photo' : '',
         compact ? 'px-4 py-5' : 'px-6 py-12 sm:py-16',
         disabled ? 'cursor-not-allowed opacity-60' : 'cursor-default',
         dragging ? 'border-signal bg-signal-soft' : 'border-rule bg-paper',
@@ -108,7 +111,7 @@ export function DropZone({
               strokeWidth="1.5"
             />
           </svg>
-          {multiple ? 'Choose images' : 'Choose an image'}
+          {multiple ? 'Choose images' : compact ? compactLabel : 'Choose an image'}
         </label>
       </div>
 

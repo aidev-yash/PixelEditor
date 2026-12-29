@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { JsonLd } from '@/components/layout/JsonLd';
 import { breadcrumbJsonLd } from '@/lib/seo';
 import { LEGAL_LAST_UPDATED } from '@/lib/site';
@@ -51,9 +50,7 @@ export function LegalPage({
   return (
     <>
       <div className="mx-auto max-w-shell px-[var(--shell-x)] pb-16 pt-8">
-        <Breadcrumbs items={crumbs} />
-
-        <header className="mt-5 max-w-prose">
+        <header className="max-w-prose">
           <h1 className="font-display text-3xl leading-[1.08] text-ink sm:text-4xl">{title}</h1>
           <p className="mt-4 text-lg text-ink-muted">{deck}</p>
           {dated ? (

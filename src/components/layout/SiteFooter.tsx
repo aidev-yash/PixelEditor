@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BRAND, CONTACT_EMAIL } from '@/lib/site';
+import { BRAND } from '@/lib/site';
 import { toolHref, toolsByCategory } from '@/lib/tools';
 
 export function SiteFooter() {
@@ -13,7 +13,7 @@ export function SiteFooter() {
             <div className="flex items-center gap-2.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/favicon.svg"
+                src="/icon-96.png"
                 alt={`${BRAND} Logo`}
                 width={24}
                 height={24}
@@ -25,15 +25,15 @@ export function SiteFooter() {
               Image tools that do their work in your browser. No accounts, no watermarks, and no
               upload step before you can use them.
             </p>
-            <p className="mt-4 font-mono text-2xs uppercase tracking-wider text-ink-muted">
-              Contact
+            <p className="mt-4 text-sm text-ink-muted">
+              Support:{' '}
+              <a
+                href="mailto:support@mrmanager.me"
+                className="break-words py-2 text-ink underline decoration-rule underline-offset-4 hover:text-signal hover:decoration-signal"
+              >
+                support@mrmanager.me
+              </a>
             </p>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="text-sm text-signal underline underline-offset-2"
-            >
-              {CONTACT_EMAIL}
-            </a>
           </div>
 
           <div className="grid gap-8 sm:grid-cols-3">
@@ -59,24 +59,14 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-rule pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-2xs text-ink-muted">
-            © {new Date().getFullYear()} {BRAND} · A <a href="https://mrmanager.me" target="_blank" rel="noopener noreferrer" className="hover:text-signal underline underline-offset-2">MrManager</a> Suite Tool
-          </p>
-          <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link href="/about/" className="text-sm text-ink-muted hover:text-ink">
-              About us
-            </Link>
-            <a href="https://mrmanager.me/terms-of-service" target="_blank" rel="noopener noreferrer" className="text-sm text-ink-muted hover:text-ink">
-              Master Terms
-            </a>
-            <a href="https://mrmanager.me/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-sm text-ink-muted hover:text-ink">
-              Master Privacy
-            </a>
-            <a href="https://mrmanager.me/tools" target="_blank" rel="noopener noreferrer" className="text-sm text-ink-muted hover:text-ink">
-              All Suite Tools
-            </a>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-5 text-sm text-ink-muted">
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-5">
+            <Link className="py-3 hover:text-ink" href="/about/">About us</Link>
+            <Link className="py-3 hover:text-ink" href="/terms/">Terms</Link>
+            <Link className="py-3 hover:text-ink" href="/privacy/">Privacy</Link>
+            <Link className="py-3 hover:text-ink" href="/cookies/">Cookies</Link>
           </nav>
+          <p>Built by <a href="https://mrmanager.me/" className="py-3 underline underline-offset-4 hover:text-ink">MrManager</a></p>
         </div>
       </div>
     </footer>

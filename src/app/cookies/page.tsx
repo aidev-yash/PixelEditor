@@ -2,112 +2,65 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPage, LegalSection, type LegalTocItem } from '@/components/content/LegalPage';
 import { pageMetadata, webPageJsonLd } from '@/lib/seo';
-import { BRAND, CONTACT_EMAIL, LEGAL_LAST_UPDATED } from '@/lib/site';
+import { BRAND, CONTENT_LAST_MODIFIED } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Cookie Policy — Zero Tracking & No Cookies | PixelEditor',
-  description:
-    'PixelEditor sets no tracking or marketing cookies and loads no analytics scripts. Read why our tools need no cookie consent banner and how your data is handled.',
-  keywords: [
-    'PixelEditor cookie policy',
-    'no tracking cookies image editor',
-    'why no cookie banner',
-    'browser image tools cookie policy',
-  ],
+  title: 'Cookie & Browser Storage Policy | PixelEditor',
+  description: 'See how PixelEditor remembers your light or dark theme in browser storage, how to reset it and how this differs from cookies.',
   path: '/cookies/',
 });
 
 const TOC: LegalTocItem[] = [
-  { id: 'position', title: 'The position in one line' },
-  { id: 'what-are-cookies', title: 'What cookies are' },
-  { id: 'why-none', title: 'Why this site does not need them' },
-  { id: 'storage', title: 'Other browser storage' },
+  { id: 'position', title: 'What PixelEditor saves' },
+  { id: 'what-are-cookies', title: 'Cookies and local storage' },
+  { id: 'why-none', title: 'How editing works without cookies' },
+  { id: 'storage', title: 'How do I clear my saved theme?' },
   { id: 'analytics', title: 'Analytics and tracking' },
   { id: 'third-parties', title: 'Third-party cookies' },
-  { id: 'cache', title: 'What your browser still does' },
+  { id: 'cache', title: 'Cache and browsing history' },
   { id: 'downloads', title: 'Files you download' },
-  { id: 'no-banner', title: 'Why there is no cookie banner' },
-  { id: 'control', title: 'Controlling cookies yourself' },
-  { id: 'changes', title: 'If this ever changes' },
-  { id: 'contact', title: 'Contact' },
+  { id: 'no-banner', title: 'What the theme switch does' },
+  { id: 'control', title: 'Check storage in your browser' },
+  { id: 'changes', title: 'Changes to storage' },
+  { id: 'related', title: 'Related pages' },
 ];
 
 export default function CookiesPage() {
   return (
     <LegalPage
-      title="Cookie Policy"
-      deck={`${BRAND} sets no cookies at all. This page explains what that covers, what it does not cover, and what your browser does on its own account.`}
+      title="Cookies and Browser Storage"
+      deck="How to check the data kept in your browser, change your theme and clear your preference."
       path="/cookies/"
       toc={TOC}
       jsonLd={[
         webPageJsonLd({
-          name: 'Cookie Policy — Zero Tracking & No Cookies | PixelEditor',
-          description:
-            'PixelEditor sets no tracking or marketing cookies and loads no analytics scripts. Read why our tools need no cookie consent banner and how your data is handled.',
+          name: 'Cookies and Browser Storage',
+          description: 'See how PixelEditor remembers your light or dark theme in browser storage, how to reset it and how this differs from cookies.',
           path: '/cookies/',
-          dateModified: '2026-10-18',
+          dateModified: CONTENT_LAST_MODIFIED,
         }),
       ]}
     >
-      <LegalSection id="position" title="The position in one line">
-        <p>
-          <strong>This site sets no cookies.</strong> Not for image processing, not for preferences,
-          not for measurement, not for advertising. There are no first-party cookies and no
-          third-party cookies, because there is no third-party code on the site to set them.
-        </p>
+      <LegalSection id="position" title="What PixelEditor saves">
+        <p>The tools use no cookies for editing or analytics. If you choose a theme, the browser can save that one display preference on your device.</p>
       </LegalSection>
 
-      <LegalSection id="what-are-cookies" title="What cookies are">
-        <p>
-          A cookie is a small piece of text a website asks your browser to store and send back on
-          later requests. Cookies are how sites keep you signed in, remember a shopping basket, or
-          recognise a returning visitor across days and — in the advertising case — across other
-          sites entirely.
-        </p>
-        <p>
-          They are a mechanism for carrying state between your browser and a server. {BRAND} has no
-          server-side state to carry, so it has no use for the mechanism.
-        </p>
+      <LegalSection id="what-are-cookies" title="Cookies and local storage">
+        <p>A browser can send cookies back to a website with a request. Local storage works differently. The theme switch reads the preference in your browser without sending it to PixelEditor.</p>
       </LegalSection>
 
-      <LegalSection id="why-none" title="Why this site does not need them">
-        <p>
-          Every tool here runs inside the page while it is open. Your image is held in the tab’s
-          memory, processed there, and released when you reload or close the page. None of that
-          involves a cookie: a cookie could not hold an image, and there is no server session for it
-          to identify.
-        </p>
-        <p>
-          There are no accounts, so nothing to sign in to. There is no basket, no saved history, no
-          cross-visit recognition of any kind. Your tool settings are not remembered between visits —
-          that is the trade-off for storing nothing about you, and it is deliberate.
-        </p>
+      <LegalSection id="why-none" title="How editing works without cookies">
+        <p>Open a tool and choose an image. The tool processes it in memory, with no account or server session. It does not save a list of photos or keep your editing settings between visits.</p>
       </LegalSection>
 
-      <LegalSection id="storage" title="Other browser storage">
-        <p>
-          Cookies are not the only way a site can keep data on your device, so for completeness:{' '}
-          {BRAND} does not write to local storage, session storage or IndexedDB either, and it does
-          not install a service worker. Your images are never written to any of them.
-        </p>
-        <p>
-          The only data that exists while you use a tool is held in the page’s memory, and the
-          browser reclaims it when the page goes away.
-        </p>
+      <LegalSection id="storage" title="How do I clear my saved theme?">
+        <p>Light mode is the default. When you use the theme switch, PixelEditor saves <code>light</code> or <code>dark</code> under <code>pixeleditor.theme</code> in local storage. This choice applies to the site in the same browser profile, including other open tabs.</p>
+        <p>To change the theme, use the switch in the header. To remove the saved choice, open your browser’s site settings, find this site, clear its stored data and reload. Clearing site data may also remove other data for this site. Files already downloaded stay on your device.</p>
+        <p>If storage is blocked, you can still switch themes on the open page. Your choice may reset when you reload. The tools do not store image data in local storage, session storage or IndexedDB.</p>
       </LegalSection>
 
       <LegalSection id="analytics" title="Analytics and tracking">
-        <p>
-          There is no analytics on this site. No Google Analytics, no privacy-friendly analytics
-          alternative, no tracking pixel, no heatmap or session-recording tool, no A/B testing
-          script, no advertising or remarketing tag, no error-reporting service that phones home.
-        </p>
-        <p>
-          This means we genuinely do not know how many people use the site or which tools are
-          popular, beyond whatever the hosting provider’s own request logs show. The{' '}
-          <Link href="/privacy/">Privacy Policy</Link> explains what those logs contain, since a web
-          host that serves pages inevitably records requests.
-        </p>
+        <p>PixelEditor does not use analytics scripts, advertising tags or session recordings. The host can receive requests for site files. Read <Link href="/privacy/#hosting">what the web host can see</Link>.</p>
       </LegalSection>
 
       <LegalSection id="third-parties" title="Third-party cookies">
@@ -125,27 +78,8 @@ export default function CookiesPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="cache" title="What your browser still does">
-        <p>
-          Your browser does its own housekeeping for every website you visit, including this one, and
-          we neither control nor rely on it:
-        </p>
-        <ul className="list-disc space-y-1 pl-5">
-          <li>
-            <strong>Caching site files.</strong> Pages, stylesheets, fonts and scripts may be stored
-            in the browser’s cache so the site loads faster next time. This is the browser’s standard
-            behaviour for static files; it is not a cookie, it identifies nobody, and it contains
-            none of your images.
-          </li>
-          <li>
-            <strong>History.</strong> The pages you visit appear in your browsing history, as with
-            any site.
-          </li>
-        </ul>
-        <p>
-          Both are cleared with your browser’s normal “clear browsing data” controls, or avoided
-          entirely by using a private window.
-        </p>
+      <LegalSection id="cache" title="Cache and browsing history">
+        <p>Your browser may cache site files such as fonts and stylesheets. It may also keep visited URLs in its history. The editor does not add your photos to that cache. Use your browser settings to manage cache and history.</p>
       </LegalSection>
 
       <LegalSection id="downloads" title="Files you download">
@@ -157,44 +91,21 @@ export default function CookiesPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="no-banner" title="Why there is no cookie banner">
-        <p>
-          Consent banners exist because sites place cookies that are not strictly necessary, and the
-          law requires consent for those. A site that sets no cookies at all has nothing to ask
-          consent for, so a banner here would be theatre — and a pointless obstacle between you and
-          the tool you came to use.
-        </p>
-        <p>
-          It would also break a rule this project holds to: nothing may overlay or interfere with
-          selecting, editing, previewing or downloading an image. The legal documents live on their
-          own pages, linked in the footer, and stay out of the way of the work.
-        </p>
+      <LegalSection id="no-banner" title="What the theme switch does">
+        <p>The theme switch only changes the colours of this site. It does not activate tracking or advertising.</p>
       </LegalSection>
 
-      <LegalSection id="control" title="Controlling cookies yourself">
-        <p>
-          Nothing needs to be blocked for this site, but every major browser lets you view and delete
-          cookies and block them by default, in its privacy or content settings. Blocking cookies
-          entirely will not affect any tool here, since none are used. You can also verify this
-          claim: open your browser’s developer tools, look at the storage or application panel while
-          using any tool on this site, and check the cookie list for yourself.
-        </p>
+      <LegalSection id="control" title="Check storage in your browser">
+        <p>In your browser’s developer tools, open Application or Storage. Look at Local Storage for this site, then change the theme. The saved value should update if storage is available. The Cookies panel lists cookies separately.</p>
       </LegalSection>
 
-      <LegalSection id="changes" title="If this ever changes">
-        <p>
-          If a cookie or an analytics tool were ever introduced, this page would be updated to say
-          exactly what it is and why, with the date at the top changed, and anything requiring
-          consent would ask for it properly rather than assuming it. We would rather revise this
-          document than keep a claim here that had stopped being true.
-        </p>
+      <LegalSection id="changes" title="Changes to storage">
+        <p>We will update this page and its revision date if PixelEditor changes what it saves or how it uses that data.</p>
       </LegalSection>
 
-      <LegalSection id="contact" title="Contact">
+      <LegalSection id="related" title="Related pages">
         <p>
-          Questions can go to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the{' '}
-          <Link href="/privacy/">Privacy Policy</Link> and the{' '}
-          <Link href="/terms/">Terms of Service</Link>.
+          See <Link href="/about/">About {BRAND}</Link>, <Link href="/terms/">Terms</Link>, <Link href="/privacy/">Privacy</Link>.
         </p>
       </LegalSection>
     </LegalPage>

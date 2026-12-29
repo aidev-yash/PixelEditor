@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BenefitList, DefinitionList, LimitList, Section, Steps } from '@/components/content/Section';
+import { DefinitionList, LimitList, Section, Steps } from '@/components/content/Section';
 import { ToolPage } from '@/components/content/ToolPage';
 import { BatchResizeTool } from '@/components/tools/BatchResizeTool';
 import { toolMetadata, type FaqItem } from '@/lib/seo';
@@ -15,7 +15,7 @@ const FEATURES = [
   'Fit in a box, set a width, or scale by percentage',
   'Keep each file’s format or convert them all',
   'Per-file results with sizes and dimensions',
-  'Download individually or as one ZIP',
+  'Download finished files together in a ZIP',
 ];
 
 const FAQ: FaqItem[] = [
@@ -54,17 +54,14 @@ export default function BatchImageResizerPage() {
       faq={FAQ}
       relatedIntro="The single-image version of this tool, and the other two batch pages."
     >
-      <Section id="overview" eyebrow="Overview" title="One setting, a folder of images">
-        <p>
-          Resizing thirty photos by hand is thirty chances to fat-finger a number. This page takes
-          the whole set, applies one rule to all of them and hands back the results with their new
-          dimensions listed, so you can see at a glance that every file came out as intended.
-        </p>
-        <p>
-          The rule is yours to pick: fit everything inside a box, give every file the same width, or
-          scale everything by a percentage. The work runs on your device — the batch size is limited
-          by the memory in your browser tab, not by an upload allowance or a paid tier.
-        </p>
+      <Section id="overview" eyebrow="Overview" title="Will portraits and landscapes end up the same shape?">
+        <p>Fit inside keeps each photo’s proportions. In a 600 × 600 box, a 1200 × 800 landscape becomes 600 × 400, and an 800 × 1200 portrait becomes 400 × 600. Both fit the maximum without stretching.</p>
+        <p>For a precise adjustment to one photo, use the <Link href="/image-resizer/">single image resizer</Link>. For a limit in bytes per photo, use the <Link href="/batch-image-compressor/">batch compressor</Link>.</p>
+      </Section>
+
+      <Section id="example" eyebrow="Tested example" title="Two formats, one bounding box">
+        <p>A test run used an 800 × 1280 JPG and PNG with a 640 × 640 box. Both files in the downloaded ZIP measured 400 × 640. The full height fit the box, so the width stayed below the maximum.</p>
+        <p><Link href="/batch-image-compressor/">Apply a separate file size limit to each image.</Link></p>
       </Section>
 
       <Section id="how-it-works" eyebrow="How it works" title="How the queue runs">
@@ -93,7 +90,7 @@ export default function BatchImageResizerPage() {
             {
               title: 'Download',
               detail:
-                'Take individual files from their rows, or the whole set as pixeleditor-resized.zip. The ZIP is built in the page from the finished files.',
+                'Download the ZIP and check the number of finished files against your list. Failed files are excluded.',
             },
           ]}
         />
@@ -147,80 +144,6 @@ export default function BatchImageResizerPage() {
             'Individual images beyond roughly 100 megapixels are refused; that row reports the reason and the rest of the queue continues.',
           ]}
         />
-      </Section>
-
-      <Section id="example" eyebrow="Worked example" title="Forty phone photos for a shared album">
-        <p>
-          Forty 4032 × 3024 photos straight off a phone come to roughly 140 MB. In box mode at
-          1600 × 1600 with quality 82, each one lands around 250 KB to 450 KB and the total falls to
-          somewhere near 14 MB — small enough to send in one go, large enough to look right on any
-          screen. The readout shows the real before and after totals for your own files rather than
-          these estimates.
-        </p>
-        <p>
-          If the goal is a byte budget rather than a pixel size, the{' '}
-          <Link href="/batch-image-compressor/" className="text-signal underline underline-offset-2">
-            batch compressor
-          </Link>{' '}
-          aims at a target in kilobytes instead. For one image with exact dimensions, the{' '}
-          <Link href="/image-resizer/" className="text-signal underline underline-offset-2">
-            single resizer
-          </Link>{' '}
-          gives you more control per file.
-        </p>
-      </Section>
-
-      <Section id="why" eyebrow="Why use this" title="Why batch here">
-        <BenefitList
-          items={[
-            {
-              title: 'No upload wait',
-              detail:
-                'Forty photos would be a long upload and a long download. Here there is neither — the files are already where the work happens.',
-            },
-            {
-              title: 'Per-file accountability',
-              detail:
-                'Every row shows its output dimensions and size, so an odd result is visible immediately rather than discovered later.',
-            },
-            {
-              title: 'Failures stay contained',
-              detail:
-                'A bad file marks its own row and the queue continues. You never lose a whole run to one corrupt image.',
-            },
-            {
-              title: 'One ZIP at the end',
-              detail:
-                'Packaged in the browser from the finished files, so there is nothing to wait for and nothing stored on a server.',
-            },
-            {
-              title: 'Mixed batches handled properly',
-              detail:
-                'Box mode gives portraits and landscapes the same maximum footprint without stretching or cropping either.',
-            },
-            {
-              title: 'No account, no watermark, no queue',
-              detail:
-                'Nothing is limited by a plan. The only limit is the memory in your own tab, and it is stated plainly.',
-            },
-          ]}
-        />
-      </Section>
-
-      <Section id="privacy" eyebrow="Privacy" title="Where a batch of images goes">
-        <p>
-          Nowhere. Each file is decoded, resized and re-encoded in this tab, and the ZIP is built
-          here too. No upload request is made, nothing is written to local storage, a cache or a
-          cookie, and the queue exists only in the page — reloading clears it.
-        </p>
-        <p>
-          The page sets no cookies and loads no analytics. The host that served it can log the page
-          request, as every web host can; the{' '}
-          <Link href="/privacy/" className="text-signal underline underline-offset-2">
-            Privacy Policy
-          </Link>{' '}
-          describes that and makes no broader claim.
-        </p>
       </Section>
     </ToolPage>
   );

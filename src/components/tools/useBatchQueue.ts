@@ -142,7 +142,12 @@ export function useBatchQueue() {
       );
 
       try {
-        const result = await processImage(plan.request(item.file));
+        const request = plan.request(item.file);
+        const result = await processImage(request);
+        if (request.targetBytes !== undefined && result.blob.size > request.targetBytes) {
+          throw new Error('Over limit at ' + result.blob.size.toLocaleString('en-US') +
+            ' bytes. Allow smaller dimensions or raise the limit. Excluded from ZIP.');
+        }
         const outputName = uniqueName(plan.name(item.file, result), taken);
         setItems((current) =>
           current.map((row) =>

@@ -4,7 +4,7 @@ import { BRAND } from '@/lib/site';
 import { toolHref, toolsByCategory } from '@/lib/tools';
 
 export const metadata: Metadata = {
-  title: `Page not found — ${BRAND}`,
+  title: `Page Not Found | ${BRAND}`,
   description: 'That page does not exist. Every PixelEditor tool is listed here.',
   robots: { index: false, follow: true },
 };

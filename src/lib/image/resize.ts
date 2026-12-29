@@ -125,6 +125,24 @@ export function drawResized(
   return canvas;
 }
 
+/** Fit signatures without stretching ink or cutting off the edges. */
+export function drawPadded(source: CanvasImageSource, crop: CropRect, width: number, height: number) {
+  const scale = Math.min(width / crop.width, height / crop.height);
+  const w = Math.max(1, Math.round(crop.width * scale));
+  const h = Math.max(1, Math.round(crop.height * scale));
+  const canvas = createCanvas(width, height);
+  const ctx = get2d(canvas);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, width, height);
+  const inner = drawResized(source, crop, w, h);
+  try {
+    ctx.drawImage(inner, Math.floor((width - w) / 2), Math.floor((height - h) / 2));
+  } finally {
+    releaseCanvas(inner);
+  }
+  return canvas;
+}
+
 export interface Orientation {
   rotate?: 0 | 90 | 180 | 270;
   flipHorizontal?: boolean;

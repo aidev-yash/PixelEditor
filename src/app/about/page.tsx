@@ -2,33 +2,25 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPage, LegalSection, type LegalTocItem } from '@/components/content/LegalPage';
 import { aboutPageJsonLd, pageMetadata } from '@/lib/seo';
-import { BRAND, CONTACT_EMAIL } from '@/lib/site';
+import { BRAND, SITE_ALIASES } from '@/lib/site';
 import { toolHref, toolsByCategory } from '@/lib/tools';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'About PixelEditor — Browser-Based Image Tools | PixelEditor',
-  description:
-    'Learn how PixelEditor processes images directly on your device using Canvas and Web Workers, why we never upload your files, and how our tools are built.',
-  keywords: [
-    'about PixelEditor',
-    'browser image processing architecture',
-    'how client side image editing works',
-    'private image tools no upload',
-    'browser based image editor',
-  ],
+  title: 'About Us: Online Image Editing Tools | PixelEditor',
+  description: 'Learn who maintains PixelEditor, how the 14 tools process images in your browser, and which limits depend on your device.',
   path: '/about/',
 });
 
 const TOC: LegalTocItem[] = [
-  { id: 'what', title: 'What PixelEditor is' },
+  { id: 'what', title: 'What can the tools do on my device?' },
   { id: 'why', title: 'Why local processing' },
   { id: 'how', title: 'How it is built' },
-  { id: 'claims', title: 'What we claim, and what we do not' },
+  { id: 'claims', title: 'What the site can and cannot protect' },
   { id: 'who', title: 'Who this is for' },
   { id: 'tools', title: 'The tools' },
   { id: 'not', title: 'What this is not' },
   { id: 'cost', title: 'How it is paid for' },
-  { id: 'contact', title: 'Contact' },
+  { id: 'disclosure', title: 'Disclosure' },
 ];
 
 export default function AboutPage() {
@@ -37,51 +29,20 @@ export default function AboutPage() {
   return (
     <LegalPage
       title={`About ${BRAND}`}
-      deck="A small set of single-purpose image tools that never send your files anywhere — and a plain account of how that works and where its limits are."
+      deck="What the 14 tools do, how they handle your files and where their limits are."
       path="/about/"
       crumbName="About"
       toc={TOC}
       dated={false}
       jsonLd={[aboutPageJsonLd()]}
     >
-      <LegalSection id="what" title={`What ${BRAND} is`}>
-        <p>
-          {BRAND} is a collection of image utilities that run inside your web browser. Resize, crop,
-          rotate, compress, convert between formats, check dimensions, strip metadata, and do any of
-          those to a folder of images at once. Each tool has its own page and its own address, so the
-          one you keep needing can be bookmarked and opened directly.
-        </p>
-        <p>
-          There is no account, no sign-in, no watermark, no paid tier that unlocks the real version,
-          and no upload step. You open a page, drop in a file, and the work happens on your own
-          machine.
-        </p>
+      <LegalSection id="what" title="What can the tools do on my device?">
+        <p>PixelEditor lets you check image dimensions, crop, rotate, resize, compress, change formats and remove metadata in a browser. For a group of files, you can resize, compress or convert them together. The <Link href="/#all-tools">tool directory</Link> lists all 14 tools.</p>
+        <p>PixelEditor is the main name of this website. Its alternative names are {SITE_ALIASES.slice(0, -1).join(', ')} and {SITE_ALIASES[SITE_ALIASES.length - 1]}.</p>
       </LegalSection>
 
       <LegalSection id="why" title="Why local processing">
-        <p>
-          The ordinary way to build an online image tool is to accept an upload, process the file on
-          a server, and send the result back. It works, and it quietly creates a set of problems that
-          have nothing to do with images.
-        </p>
-        <p>
-          Your file leaves your device. It is transmitted across a network, written to a disk you do
-          not control, and held there for however long that service decides. It can be logged,
-          backed up, retained after deletion, examined by staff, exposed by a misconfiguration,
-          inherited by whoever buys the company, or handed over on request. None of that requires bad
-          intent from anyone — it is simply what having your file makes possible.
-        </p>
-        <p>
-          Meanwhile the browser on your device has been able to decode, redraw and re-encode images
-          for years. It is the obvious place to do this work: the file is already there, no network
-          round trip is needed in either direction, and a server that never receives your photograph
-          cannot lose it. That is the entire premise of this site.
-        </p>
-        <p>
-          The practical benefits follow from the same design. Nothing waits in an upload queue, large
-          files are not limited by someone else’s bandwidth allowance, and once the page has loaded
-          the tools keep working with the network disconnected.
-        </p>
+        <p>A photo can contain a face, an address or hidden GPS coordinates. Your browser reads it on your device so you can edit it without sending the file to a processing server. Loading the website and opening new tools can still require a connection.</p>
       </LegalSection>
 
       <LegalSection id="how" title="How it is built">
@@ -109,48 +70,8 @@ export default function AboutPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="claims" title="What we claim, and what we do not">
-        <p>
-          Plenty of tools advertise “100% private” and “zero data collection”. Those phrases are easy
-          to write and almost impossible to support, so they are not used here. What is true is
-          narrower and checkable:
-        </p>
-        <ul className="list-disc space-y-1 pl-5">
-          <li>
-            Your images are processed in your browser and are not transmitted to us. There is no code
-            in this site that sends file data anywhere.
-          </li>
-          <li>
-            The site sets no cookies, runs no analytics and makes no third-party requests.
-          </li>
-          <li>
-            Nothing you process is stored — not on a server, and not in your browser’s storage
-            either.
-          </li>
-        </ul>
-        <p>And what we will not claim:</p>
-        <ul className="list-disc space-y-1 pl-5">
-          <li>
-            That nothing is recorded anywhere. A web host serves these pages and, like every web
-            host, can log the request — IP address, timestamp, user agent. The{' '}
-            <Link href="/privacy/">Privacy Policy</Link> says so.
-          </li>
-          <li>
-            That your device is secure. Malware, a hostile browser extension or someone reading over
-            your shoulder are outside anything this site can affect.
-          </li>
-          <li>
-            That a target file size is guaranteed, or that metadata removal is forensically complete.
-            The tools report what they measured and what they could verify, including when the answer
-            is “not quite”.
-          </li>
-        </ul>
-        <p>
-          The same discipline applies to the tool pages: if a page describes a behaviour, that
-          behaviour is in the code. Where a limit exists — fifty files per batch, first frame only
-          for animation, transparency lost when converting to JPG — the page says so on the way in
-          rather than leaving you to discover it afterwards.
-        </p>
+      <LegalSection id="claims" title="What the site can and cannot protect">
+        <p>The tools process files in the browser. Opening the site still sends page requests to its host. If you choose light or dark mode, your browser can <Link href="/cookies/#storage">remember your theme</Link>. Downloads and backups remain under your control. See the <Link href="/privacy/">Privacy Policy</Link> for details.</p>
       </LegalSection>
 
       <LegalSection id="who" title="Who this is for">
@@ -204,36 +125,26 @@ export default function AboutPage() {
           site exists to avoid.
         </p>
         <p>
-          It is also not a storage service. Nothing is kept, so nothing can be retrieved later. If
+          It is also not a storage service. It cannot recover images from an earlier visit. If
           you close the tab before downloading a result, the work is gone and has to be done again —
           a fair trade for a tool that never holds your files in the first place.
         </p>
       </LegalSection>
 
       <LegalSection id="cost" title="How it is paid for">
-        <p>
-          A site made of static files that does no server-side work is inexpensive to run, which is
-          what makes it possible to offer the tools free without advertising, without analytics, and
-          without an upsell. There is no investor expecting your attention to be monetised, because
-          there is nothing here that collects attention to sell.
-        </p>
-        <p>
-          If that ever changed, the honest thing would be to say so on this page and in the{' '}
-          <Link href="/privacy/">Privacy Policy</Link> rather than to let a flattering description
-          stand after it stopped being true.
-        </p>
+        <p>The site serves static pages, and your browser does the image processing. This keeps hosting costs low. You can use all 14 tools without a subscription, watermark or account.</p>
       </LegalSection>
 
-      <LegalSection id="contact" title="Contact">
+      <LegalSection id="disclosure" title="Disclosure">
         <p>
-          Corrections, bug reports and suggestions are welcome at{' '}
-          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. If something on a tool page
-          describes behaviour that does not match what the tool actually does, that is a bug in the
-          writing and worth reporting — please do not attach the image it happened with.
+          PixelEditor is an independent image utility. It has no role in reviewing applications.
+          Check the current instructions on the website that will receive your photo.
+          Meeting a file size limit alone does not guarantee acceptance.
         </p>
         <p>
-          The full terms are in the <Link href="/terms/">Terms of Service</Link>, and the site’s
-          position on cookies is in the <Link href="/cookies/">Cookie Policy</Link>.
+          The tools process photos on your device. The host can still receive ordinary page
+          requests. See our <Link href="/privacy/">Privacy Policy</Link>,{' '}
+          <Link href="/terms/">Terms of Service</Link> and <Link href="/cookies/">Cookies and Browser Storage</Link>.
         </p>
       </LegalSection>
     </LegalPage>

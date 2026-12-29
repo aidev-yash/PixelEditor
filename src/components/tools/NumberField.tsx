@@ -60,7 +60,7 @@ export function NumberField({
         <input
           id={id}
           type="number"
-          inputMode="numeric"
+          inputMode={step < 1 ? 'decimal' : 'numeric'}
           value={text}
           min={min}
           max={max}

@@ -10,42 +10,31 @@ import { BRAND } from '@/lib/site';
 import { toolHref, toolsByCategory } from '@/lib/tools';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'PixelEditor: Free Online Image Resizer, Cropper & Compressor',
-  description:
-    'Process images directly in your browser with local image tools for resizing, cropping, compression, conversion, dimensions, EXIF cleaning, and batch processing.',
-  keywords: [
-    'privacy first image processing online',
-    'client side image editor',
-    'client side photo editing suite',
-    'bulk image tools in browser',
-    'local browser image tools',
-    'browser image processing',
-    'private image tools',
-    'PixelEditor',
-  ],
+  title: 'Image Resizer, Compressor & Converter Online | PixelEditor',
+  description: 'Pick a tool to check pixels, resize a photo, compress a file for a form or convert its format. All 14 tools work in your browser without uploading your image.',
   path: '/',
 });
 
 const FAQ: FaqItem[] = [
   {
     q: 'Are my images uploaded to a server?',
-    a: 'No. Every tool on this site decodes and re-encodes your file inside the browser tab using the Canvas API, so no upload request is made in order to process an image. You can confirm it yourself: open your browser’s network panel, run any tool, and you will see no request carrying your file.',
+    a: 'Your browser reads the image on your device. The host receives ordinary requests for the site files, but the tools do not send your photo to a processing server.',
   },
   {
-    q: 'Do I need to create an account or install anything?',
-    a: 'Neither. The tools are ordinary web pages. Open the page for the job you need, pick a file, and download the result. There is no signup, no email confirmation, no extension and no desktop installer.',
+    q: 'Do I need an account or an app?',
+    a: 'No. Open the tool in your browser, choose your file and download the result.',
   },
   {
     q: 'Is there a watermark or a file-size paywall?',
     a: 'No watermark is added to any output, and no feature is held back for a paid tier. The practical limits are your device’s memory and the formats your browser can write, not a billing plan.',
   },
   {
-    q: 'Which formats can PixelEditor read and write?',
-    a: 'It can read anything your browser can decode, which in practice means JPG, PNG, WebP, GIF, BMP and usually AVIF. It writes JPG and PNG everywhere, WebP in every current browser, and AVIF only where the browser proves it can encode it — the option is hidden when it cannot.',
+    q: 'Which image formats can I use?',
+    a: 'Most browsers can open JPG, PNG, WebP, GIF and BMP. AVIF support varies. Check each tool’s output options before editing. Converting an animated image can leave you with a single frame.',
   },
   {
     q: 'Why does the site need JavaScript?',
-    a: 'Because the image processing is the JavaScript. There is no server-side image pipeline to fall back on, so with JavaScript disabled the written guides still read normally but the tools themselves cannot run.',
+    a: 'JavaScript runs the editor on your device. The written guides remain readable with scripts disabled.',
   },
   {
     q: 'Does it work on a phone?',
@@ -61,20 +50,18 @@ export default function HomePage() {
       <div className="mx-auto max-w-shell px-[var(--shell-x)] pb-16 pt-10 sm:pt-14">
         <Reveal delay={40}>
           <header className="max-w-prose">
-            <p className="font-mono text-2xs uppercase tracking-wider text-ink-muted">{BRAND}</p>
-            <h1 className="mt-3 font-display text-3xl leading-[1.05] text-ink sm:text-5xl">
-              Privacy-First Image Tools
+            <h1 className="font-display text-3xl leading-[1.05] text-ink sm:text-5xl">
+              {BRAND} – Free Online Image Tools
             </h1>
             <p className="mt-5 text-lg text-ink-muted">
-              Fourteen single-purpose tools for resizing, cropping, compressing, converting and
-              cleaning images — each one doing its work inside your browser, with no upload step
-              before you can use it.
+              Check a photo’s resolution, resize it in pixels or reduce its file size in KB.
+              All fourteen tools work in your browser without uploading your photos.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {[
-                { slug: 'image-resizer', label: 'Resize an image' },
-                { slug: 'image-compressor', label: 'Compress to a target KB' },
-                { slug: 'exif-remover', label: 'Remove EXIF and GPS' },
+                { slug: 'image-dimensions-checker', label: 'Check resolution' },
+                { slug: 'image-resizer', label: 'Resize pixels' },
+                { slug: 'image-compressor', label: 'Reduce file size' },
               ].map((item) => (
                 <Link
                   key={item.slug}
@@ -101,7 +88,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-instrument pb-3">
               <h2 className="font-display text-2xl leading-tight text-ink">Every tool</h2>
               <p className="font-mono text-2xs uppercase tracking-wider text-ink-muted">
-                one job per page, one URL per job
+                14 tools
               </p>
             </div>
           </Reveal>
@@ -138,111 +125,37 @@ export default function HomePage() {
           <Section
             id="how-it-works"
             eyebrow="How it works"
-            title="What happens when you pick a file"
+            title="Do you need fewer pixels or a smaller file?"
           >
             <p>
-              A normal image tool asks you to upload a file, does the work on a server, and sends a
-              result back. {BRAND} skips the middle part. The browser already contains a complete
-              image decoder and encoder, so the file can be read from your disk, worked on in
-              memory, and handed back as a download without ever being put on the network.
+              Look at the units next to the file picker. A photo can be the right shape
+              and still take up too much space. Check both requirements before you submit.
             </p>
-            <Steps
-              items={[
-                {
-                  title: 'You choose a file',
-                  detail:
-                    'Drag it onto the drop area or use the file button. The browser gives the page a reference to the file on your disk — not a copy on a server.',
-                },
-                {
-                  title: 'The browser decodes it',
-                  detail:
-                    'createImageBitmap turns the compressed bytes into pixels in memory. The first bytes are also sniffed, so the real format is known even when the extension lies.',
-                },
-                {
-                  title: 'A Web Worker does the work',
-                  detail:
-                    'Resizing, cropping, rotating and encoding run on a background thread, which is why the page keeps responding while a large photo is processed.',
-                },
-                {
-                  title: 'You see the real numbers',
-                  detail:
-                    'Output dimensions and byte size come from the finished file, not from an estimate, so the before-and-after figures are the ones you will actually download.',
-                },
-                {
-                  title: 'You download the result',
-                  detail:
-                    'The finished bytes are handed to the browser as a normal download. Batch runs are packed into a ZIP in the tab first. Closing the tab discards everything.',
-                },
-              ]}
-            />
+            <Steps items={[
+              { title: 'Pixels (px)', detail: 'A request for 400 × 640 means 400 pixels wide and 640 high. Check the original dimensions before resizing.' },
+              { title: 'File size (KB or MB)', detail: 'A file limit applies to the saved bytes. Choose the compressor and set the maximum your form accepts.' },
+              { title: 'Both together', detail: 'Get the shape and dimensions right first. When compressing, turn off automatic dimension reduction to preserve those pixels.' },
+            ]} />
+            <p className="mt-4">
+              After saving, <Link href="/image-dimensions-checker/">check the file size and dimensions</Link> before you submit.
+            </p>
           </Section>
 
           <Section
             id="why-pixeleditor"
             eyebrow="Why use it"
-            title={`Why people use ${BRAND} instead of a server-side tool`}
+            title="What you can check before saving"
           >
-            <BenefitList
-              items={[
-                {
-                  title: 'Nothing waits in a queue',
-                  detail:
-                    'There is no upload and no server-side job, so a 6 MB photo starts processing immediately instead of after a transfer.',
-                },
-                {
-                  title: 'Sensitive files stay put',
-                  detail:
-                    'Scanned documents, passport photos, client screenshots and unreleased artwork are processed on your own device, so no copy is created elsewhere.',
-                },
-                {
-                  title: 'Honest numbers',
-                  detail:
-                    'Each tool reports the real output size and dimensions, and says plainly when a target could not be met rather than quietly missing it.',
-                },
-                {
-                  title: 'One page per job',
-                  detail:
-                    'Every tool has its own URL and its own settings, so you can bookmark the exact thing you keep needing instead of hunting through a dashboard.',
-                },
-                {
-                  title: 'No account, no watermark',
-                  detail:
-                    'Nothing is held back for a paid tier. There is no signup step, no email confirmation and no watermark on any output.',
-                },
-                {
-                  title: 'Works offline once loaded',
-                  detail:
-                    'The processing needs no network access, so a tool you already have open keeps working if your connection drops mid-task.',
-                },
-              ]}
-            />
+            <BenefitList items={[
+              { title: 'The right shape', detail: 'Compare the width and height with the form. Crop first if the photo needs a different shape.' },
+              { title: 'The actual file size', detail: 'For a strict limit, check the final byte count. A file labelled 100 KB can be too large.' },
+              { title: 'The right format', detail: 'Choose the format the form accepts. Renaming a file does not convert it.' },
+            ]} />
           </Section>
 
-          <Section id="privacy" eyebrow="Privacy" title="What “in your browser” actually means here">
-            <p>
-              It means the image processing happens on your device. When you pick a file, it is read
-              into the tab’s memory and handled there; no upload request is made in order to resize,
-              crop, compress, convert or clean it. There is no processing server to receive it, no
-              storage bucket, and no job queue.
-            </p>
-            <p>
-              The site itself sets no cookies, loads no analytics, and requests nothing from a third
-              party — the fonts are served from this domain rather than from a font CDN. Your images
-              are never written to local storage or to a cache; they exist in memory while the tab
-              is open and are gone when you close it.
-            </p>
-            <p>
-              What we will not claim: that this is “100% private” or “zero data collection”. Loading
-              any web page means your browser contacts the server that hosts it, and that server —
-              like every web host — can log the request, which normally includes an IP address, a
-              timestamp and a user-agent string. That log is about the page request, not about your
-              pictures. The{' '}
-              <Link href="/privacy/" className="text-signal underline underline-offset-2">
-                Privacy Policy
-              </Link>{' '}
-              sets out exactly what that covers.
-            </p>
-          </Section>
+          <Section id="privacy" eyebrow="Privacy" title="Where does my photo go?">
+        <p>The tools work in your browser. Your image stays on your device. The host can receive ordinary page requests, and your browser can remember a theme you choose. Read the <Link href="/privacy/">Privacy Policy</Link> for details.</p>
+      </Section>
 
           <Section id="limits" eyebrow="Limitations" title="Where a browser-based tool runs out">
             <p>

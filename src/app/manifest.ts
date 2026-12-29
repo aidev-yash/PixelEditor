@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: '/',
     display: 'standalone',
     background_color: '#f5f6f7',
-    theme_color: '#0b0f15',
+    theme_color: '#f5f6f7',
     icons: [
       {
         src: '/icon-192.png?v=6',
@@ -20,11 +20,6 @@ export default function manifest(): MetadataRoute.Manifest {
         src: '/icon-512.png?v=6',
         sizes: '512x512',
         type: 'image/png',
-      },
-      {
-        src: '/favicon.svg?v=6',
-        sizes: 'any',
-        type: 'image/svg+xml',
       },
     ],
   };

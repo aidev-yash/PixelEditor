@@ -2,24 +2,16 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPage, LegalSection, type LegalTocItem } from '@/components/content/LegalPage';
 import { pageMetadata, webPageJsonLd } from '@/lib/seo';
-import { BRAND, CONTACT_EMAIL, LEGAL_LAST_UPDATED } from '@/lib/site';
+import { BRAND, CONTENT_LAST_MODIFIED } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Privacy Policy — Zero Uploads & Local Processing | PixelEditor',
-  description:
-    'PixelEditor privacy policy: images are processed in your browser without server uploads. Clear information on web host logs, cookies, and local execution.',
-  keywords: [
-    'PixelEditor privacy policy',
-    'local image processing privacy',
-    'browser based image tools privacy',
-    'client-side image processing privacy',
-    'private image editor data policy',
-  ],
+  title: 'Privacy Policy | PixelEditor',
+  description: 'Learn what happens to selected photos, what the host can see when a page loads and how the browser remembers your theme.',
   path: '/privacy/',
 });
 
 const TOC: LegalTocItem[] = [
-  { id: 'summary', title: 'The short version' },
+  { id: 'summary', title: 'What stays on this device?' },
   { id: 'images', title: 'What happens to your images' },
   { id: 'collected', title: 'What data we collect' },
   { id: 'hosting', title: 'What the web host can see' },
@@ -30,7 +22,7 @@ const TOC: LegalTocItem[] = [
   { id: 'rights', title: 'Your rights' },
   { id: 'children', title: 'Children' },
   { id: 'changes', title: 'Changes to this policy' },
-  { id: 'contact', title: 'Contact' },
+  { id: 'related', title: 'Related pages' },
 ];
 
 export default function PrivacyPage() {
@@ -42,26 +34,15 @@ export default function PrivacyPage() {
       toc={TOC}
       jsonLd={[
         webPageJsonLd({
-          name: 'Privacy Policy — Zero Uploads & Local Processing | PixelEditor',
-          description:
-            'PixelEditor privacy policy: images are processed in your browser without server uploads. Clear information on web host logs, cookies, and local execution.',
+          name: 'Privacy Policy',
+          description: 'Learn what happens to selected photos, what the host can see when a page loads and how the browser remembers your theme.',
           path: '/privacy/',
-          dateModified: '2026-10-18',
+          dateModified: CONTENT_LAST_MODIFIED,
         }),
       ]}
     >
-      <LegalSection id="summary" title="The short version">
-        <p>
-          Your images are processed by your own browser and are never sent to us. {BRAND} sets no
-          cookies, runs no analytics, has no accounts and no database, and loads nothing from
-          third-party servers. There is no upload endpoint, because there is no server-side
-          processing at all.
-        </p>
-        <p>
-          What we cannot honestly claim is that nothing whatsoever is recorded anywhere. Serving a
-          web page requires a web server, and web servers keep request logs. That is described in
-          full below rather than glossed over.
-        </p>
+      <LegalSection id="summary" title="What stays on this device?">
+        <p>Your browser processes selected photos on your device. PixelEditor does not upload them. The host receives ordinary page requests. If you change the theme, the browser can remember that preference for your next visit.</p>
       </LegalSection>
 
       <LegalSection id="images" title="What happens to your images">
@@ -125,30 +106,13 @@ export default function PrivacyPage() {
           advertising or analytics, and the retention period is determined by the hosting provider
           rather than by us.
         </p>
-        <p>
-          If you would like to reduce even that footprint, the practical answer is the usual one: a
-          VPN or privacy-respecting network changes what the host sees about your connection. Once
-          the page has loaded, you can disconnect from the internet entirely and the tools will
-          continue to work.
-        </p>
+        <p>Opening another tool or loading a feature for the first time can require a connection. Your selected images are processed on your device.</p>
       </LegalSection>
 
       <LegalSection id="cookies" title="Cookies, storage and analytics">
-        <p>
-          {BRAND} sets no cookies of any kind — not for processing, not for preferences, not for
-          measurement. There is no cookie banner because there is nothing to consent to.
-        </p>
-        <p>
-          The site does not write to local storage, session storage or IndexedDB. Your tool settings
-          are not remembered between visits, which is a consequence of that choice rather than an
-          oversight.
-        </p>
-        <p>
-          There is no analytics package on this site: no Google Analytics, no privacy-friendly
-          alternative, no pixel, no heatmap, no A/B testing script, no error-reporting service. The{' '}
-          <Link href="/cookies/">Cookie Policy</Link> covers this in more detail, including what
-          would have to change before this section could.
-        </p>
+        <p>PixelEditor starts in light mode. If you use the theme switch, your browser can save your choice as <code>pixeleditor.theme</code> in local storage. The value is either <code>light</code> or <code>dark</code>. It stays in that browser profile until changed or cleared.</p>
+        <p>The editor does not place your photos, filenames or editing settings in that preference. It uses no analytics scripts or tracking cookies. You can still edit images when storage is blocked.</p>
+        <p>See <Link href="/cookies/#storage">how to clear the saved theme</Link> or <Link href="/cookies/#control">check browser storage</Link>.</p>
       </LegalSection>
 
       <LegalSection id="third-parties" title="Third parties">
@@ -180,8 +144,7 @@ export default function PrivacyPage() {
 
       <LegalSection id="email" title="If you email us">
         <p>
-          If you contact us at{' '}
-          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, we will have your email address
+          If you email us, we receive your email address
           and whatever you choose to put in the message, held in an ordinary email account so that we
           can reply. We do not add correspondents to a mailing list and we do not use messages for
           marketing.
@@ -226,24 +189,15 @@ export default function PrivacyPage() {
 
       <LegalSection id="rights" title="Your rights">
         <p>
-          Data-protection laws such as the UK GDPR, the EU GDPR and the CCPA give you rights over
-          personal data held about you — to access it, correct it, delete it, or object to its use.
-          Those rights are easy to satisfy here because we hold almost nothing: no account, no
-          profile, no image, no usage history.
-        </p>
-        <p>
-          The exceptions are the hosting provider’s server logs described above, and any email you
-          have sent us. If you believe those contain data about you and you want to ask about it,
-          write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we will do what we
-          reasonably can, bearing in mind that we cannot identify which log entries belong to you
-          unless you can tell us.
+          PixelEditor has no user profiles or uploaded photos to retrieve. The hosting provider
+          may keep request logs, and past correspondence can include your email address.
+          Rights concerning those records depend on the law that applies where you live.
         </p>
       </LegalSection>
 
       <LegalSection id="children" title="Children">
         <p>
-          {BRAND} is a general-purpose utility and is not directed at children. Because it collects
-          no personal information from anyone, it collects none from children either.
+          {BRAND} is a general-purpose utility and is not directed at children. There are no child accounts or separate services for children.
         </p>
       </LegalSection>
 
@@ -260,12 +214,9 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="contact" title="Contact">
+      <LegalSection id="related" title="Related pages">
         <p>
-          Questions about this policy can go to{' '}
-          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the{' '}
-          <Link href="/terms/">Terms of Service</Link>, the <Link href="/cookies/">Cookie Policy</Link>{' '}
-          and <Link href="/about/">About {BRAND}</Link>.
+          See <Link href="/about/">About {BRAND}</Link>, <Link href="/terms/">Terms</Link>, <Link href="/cookies/">Cookies</Link>.
         </p>
       </LegalSection>
     </LegalPage>

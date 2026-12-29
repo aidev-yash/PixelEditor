@@ -2,16 +2,16 @@
 
 export function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes < 0) return '—';
-  if (bytes < 1024) return `${bytes} B`;
-  const kb = bytes / 1024;
-  if (kb < 1024) return `${kb < 10 ? kb.toFixed(1) : Math.round(kb)} KB`;
-  const mb = kb / 1024;
-  return `${mb < 10 ? mb.toFixed(2) : mb.toFixed(1)} MB`;
+  if (bytes < 1000) return bytes + ' B';
+  const kb = bytes / 1000;
+  if (kb < 1000) return Number(kb.toFixed(3)) + ' KB';
+  return Number((kb / 1000).toFixed(3)) + ' MB';
 }
 
-/** Kilobytes as a plain number, for the target-size field. */
-export function toKb(bytes: number): number {
-  return Math.round(bytes / 1024);
+/** The control specifies a strict upper bound in decimal KB. */
+export function byteBudget(kb: number | null): number | undefined {
+  if (kb === null || !Number.isInteger(kb) || kb < 5 || kb > 20000) return undefined;
+  return kb * 1000 - 1;
 }
 
 export function formatDimensions(width: number, height: number): string {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BenefitList, DefinitionList, LimitList, Section, Steps } from '@/components/content/Section';
+import { DefinitionList, LimitList, Section, Steps } from '@/components/content/Section';
 import { ToolPage } from '@/components/content/ToolPage';
 import { BatchConvertTool } from '@/components/tools/BatchConvertTool';
 import { toolMetadata, type FaqItem } from '@/lib/seo';
@@ -15,7 +15,7 @@ const FEATURES = [
   'JPG, PNG and WebP, plus AVIF where the browser supports it',
   'Lossless WebP option and a background colour for JPG output',
   'Flags files that came out larger than the original',
-  'Download individually or as one ZIP',
+  'Download finished files together in a ZIP',
 ];
 
 const FAQ: FaqItem[] = [
@@ -54,19 +54,14 @@ export default function BatchImageConverterPage() {
       faq={FAQ}
       relatedIntro="The one-file conversion pages, and the other batch tools that share this queue."
     >
-      <Section id="overview" eyebrow="Overview" title="One format, however mixed the folder">
-        <p>
-          Folders accumulate formats. A few JPGs from a camera, screenshots saved as PNG, images
-          pulled from a website as WebP — and then something downstream wants them all the same. A
-          content system that only accepts JPG, a build pipeline that wants WebP, a client who asked
-          for PNG. This page takes the mixed set and writes every file out in the one format you
-          choose.
-        </p>
-        <p>
-          The format list is not a menu of promises: JPG and PNG are always there, and WebP and AVIF
-          appear only once this browser has demonstrated it can encode them. Everything runs on your
-          own device.
-        </p>
+      <Section id="overview" eyebrow="Overview" title="Convert a mixed folder to one format">
+        <p>Choose the images and one output format for the batch. Use JPG for photo-only destinations and PNG or WebP for transparent graphics. Inspect the finished rows before saving the ZIP.</p>
+      </Section>
+
+      <Section id="example" eyebrow="Tested example" title="Can I convert a JPG and PNG together?">
+        <p>In a Chromium test, an 800 × 1280 JPG and PNG converted to two WebP files. The downloaded ZIP contained both at the original dimensions, one at 8,272 bytes and one at 7,942 bytes.</p>
+        <p><Link href="/batch-image-resizer/">Resize a batch when the pixels need to change too.</Link></p>
+        <p>If two output filenames match, the next name gets a suffix such as <code>-2</code>. Open the ZIP and check the names and backgrounds before sharing it. For one file, <Link href="/jpg-to-webp/">convert a JPG to WebP</Link> directly. To set a limit on each saved file, use the <Link href="/batch-image-compressor/">batch compressor</Link>.</p>
       </Section>
 
       <Section id="how-it-works" eyebrow="How it works" title="How the conversion runs">
@@ -95,7 +90,7 @@ export default function BatchImageConverterPage() {
             {
               title: 'Download',
               detail:
-                'Single files from their rows, or the whole set as a ZIP named after the target format — pixeleditor-webp.zip, pixeleditor-jpg.zip and so on.',
+                'Download the ZIP and check the number of finished files against your list. Failed files are excluded.',
             },
           ]}
         />
@@ -150,80 +145,6 @@ export default function BatchImageConverterPage() {
             'Animated GIF and WebP are converted as their first frame only; these are still-image tools.',
           ]}
         />
-      </Section>
-
-      <Section id="example" eyebrow="Worked example" title="A mixed asset folder to WebP">
-        <p>
-          Say the folder holds twenty JPG photographs averaging 1.2 MB and ten PNG screenshots
-          averaging 900 KB — about 33 MB in total. Converting everything to WebP at quality 85, the
-          photographs typically fall by a quarter to a third, and the screenshots by half or more,
-          bringing the folder to somewhere around 15 MB with transparency intact on anything that
-          had it. The totals shown in the workspace are measured from your actual files.
-        </p>
-        <p>
-          If the screenshots need to stay pixel-exact, run them separately with{' '}
-          <Link href="/png-to-webp/" className="text-signal underline underline-offset-2">
-            PNG to WebP
-          </Link>{' '}
-          in lossless mode. If the goal is a size limit rather than a format, the{' '}
-          <Link href="/batch-image-compressor/" className="text-signal underline underline-offset-2">
-            batch compressor
-          </Link>{' '}
-          aims at kilobytes instead.
-        </p>
-      </Section>
-
-      <Section id="why" eyebrow="Why use this" title="Why convert a batch here">
-        <BenefitList
-          items={[
-            {
-              title: 'Formats verified, not assumed',
-              detail:
-                'WebP and AVIF are offered only after a real test encode in this browser, so a batch never ends in fifty files of the wrong type.',
-            },
-            {
-              title: 'Mixed input, single output',
-              detail:
-                'No sorting by format first. Drop the folder as it is and everything comes back consistent.',
-            },
-            {
-              title: 'Honest about growth',
-              detail:
-                'Files that came out larger are counted and marked, rather than being buried in a ZIP for you to discover later.',
-            },
-            {
-              title: 'No upload, no quota',
-              detail:
-                'Thirty megabytes of assets would be a slow round trip to a server. Here there is no trip at all.',
-            },
-            {
-              title: 'Names kept sensible',
-              detail:
-                'Each file keeps its name with a new extension, collisions are resolved automatically, and files already in the target format get a “-converted” suffix.',
-            },
-            {
-              title: 'One ZIP, built in the page',
-              detail:
-                'Packaged in the browser from the finished files, with nothing stored anywhere else.',
-            },
-          ]}
-        />
-      </Section>
-
-      <Section id="privacy" eyebrow="Privacy" title="Where the batch runs">
-        <p>
-          In this tab, on your device. Every file is decoded and re-encoded here, and the ZIP is
-          assembled here too. No upload request is made, nothing is written to local storage, a cache
-          or a cookie, and the queue is gone when you reload or close the page.
-        </p>
-        <p>
-          The page sets no cookies and loads no analytics. The host that served it can log the page
-          request itself, as every web host can; the{' '}
-          <Link href="/privacy/" className="text-signal underline underline-offset-2">
-            Privacy Policy
-          </Link>{' '}
-          sets that out and claims nothing beyond it.
-        </p>
       </Section>
     </ToolPage>
   );

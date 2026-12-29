@@ -2,17 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPage, LegalSection, type LegalTocItem } from '@/components/content/LegalPage';
 import { pageMetadata, webPageJsonLd } from '@/lib/seo';
-import { BRAND, CONTACT_EMAIL, LEGAL_LAST_UPDATED } from '@/lib/site';
+import { BRAND, CONTENT_LAST_MODIFIED } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Terms of Service — Free Browser Image Tools | PixelEditor',
-  description:
-    'Terms of Service for PixelEditor: terms for using our free browser-based image tools, user responsibilities, local processing scope, and liability limits.',
-  keywords: [
-    'PixelEditor terms of service',
-    'free online image tools terms',
-    'client-side image tools terms of use',
-  ],
+  title: 'Terms of Service | PixelEditor',
+  description: 'Read the terms for using PixelEditor, including responsibility for images, checking downloads and the limits of browser-based processing.',
   path: '/terms/',
 });
 
@@ -32,23 +26,22 @@ const TOC: LegalTocItem[] = [
   { id: 'privacy', title: 'Privacy' },
   { id: 'changes', title: 'Changes to these terms' },
   { id: 'law', title: 'Governing law' },
-  { id: 'contact', title: 'Contact' },
+  { id: 'related', title: 'Related pages' },
 ];
 
 export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of Service"
-      deck={`The terms on which ${BRAND} is offered. Short, specific to what this site actually does, and free of clauses about accounts and uploads that do not exist here.`}
+      deck="What to expect from the tools and what to check before you use a downloaded file."
       path="/terms/"
       toc={TOC}
       jsonLd={[
         webPageJsonLd({
-          name: 'Terms of Service — Free Browser Image Tools | PixelEditor',
-          description:
-            'Terms of Service for PixelEditor: terms for using our free browser-based image tools, user responsibilities, local processing scope, and liability limits.',
+          name: 'Terms of Service',
+          description: 'Read the terms for using PixelEditor, including responsibility for images, checking downloads and the limits of browser-based processing.',
           path: '/terms/',
-          dateModified: '2026-10-18',
+          dateModified: CONTENT_LAST_MODIFIED,
         }),
       ]}
     >
@@ -111,9 +104,10 @@ export default function TermsPage() {
           restoring it is your responsibility alone.
         </p>
         <p>
-          You are also responsible for checking that a result is fit for your purpose before you rely
-          on it: that a compressed photo still looks acceptable, that a converted file opens in the
-          software you need, and that a cleaned file no longer contains what you wanted removed.
+          <strong>What should I check before submitting a file?</strong> You are responsible for checking
+          that a result is fit for your purpose. Reopen the download, check its appearance, format,
+          dimensions and file size against the form, and verify that any metadata you wanted to remove
+          is gone. Meeting a size limit alone does not guarantee acceptance.
         </p>
       </LegalSection>
 
@@ -238,7 +232,7 @@ export default function TermsPage() {
         <p>
           How your images and data are handled is set out in the{' '}
           <Link href="/privacy/">Privacy Policy</Link>, and the site’s position on cookies and
-          analytics is set out in the <Link href="/cookies/">Cookie Policy</Link>. Both form part of
+          analytics is set out in the <Link href="/cookies/">Cookies and Browser Storage</Link>. Both form part of
           your use of the site and are written to describe the implementation accurately rather than
           to flatter it.
         </p>
@@ -260,11 +254,9 @@ export default function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="contact" title="Contact">
+      <LegalSection id="related" title="Related pages">
         <p>
-          Questions about these terms can go to{' '}
-          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. There is more about the project
-          and the people behind it on <Link href="/about/">About {BRAND}</Link>.
+          See <Link href="/about/">About {BRAND}</Link>, <Link href="/privacy/">Privacy</Link>, <Link href="/cookies/">Cookies</Link>.
         </p>
       </LegalSection>
     </LegalPage>

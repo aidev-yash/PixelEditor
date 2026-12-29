@@ -7,6 +7,7 @@ import { FORMAT_EXTENSION } from '@/lib/image/encode';
 import type { CropRect, OutputFormat, ProcessRequest, TargetFormat } from '@/lib/image/types';
 import { Button } from './Button';
 import { DownloadBar } from './DownloadBar';
+import { ExtraMenu } from './ExtraMenu';
 import { DropZone } from './DropZone';
 import { ErrorNotice } from './ErrorNotice';
 import { FormatPicker, useEncoderSupport } from './FormatPicker';
@@ -545,6 +546,7 @@ export function CropperTool() {
           />
         </div>
       )}
+      {image && <ExtraMenu parent="image-cropper" />}
     </WorkspacePanel>
   );
 }

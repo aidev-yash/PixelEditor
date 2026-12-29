@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BenefitList, DefinitionList, LimitList, Section, Steps } from '@/components/content/Section';
+import { DefinitionList, LimitList, Section, Steps } from '@/components/content/Section';
 import { ToolPage } from '@/components/content/ToolPage';
 import { RotateFlipTool } from '@/components/tools/RotateFlipTool';
 import { toolMetadata, type FaqItem } from '@/lib/seo';
@@ -54,19 +54,14 @@ export default function RotateFlipPage() {
       faq={FAQ}
       relatedIntro="A rotation is often the first fix before a crop or a metadata check. These tools follow on naturally."
     >
-      <Section id="overview" eyebrow="Overview" title="Fixing a sideways photo for good">
-        <p>
-          A phone held upright still records its sensor sideways, and it fixes the picture by
-          attaching a note — the EXIF orientation tag — that asks viewers to turn it. Most photo
-          apps obey the note. Plenty of other software does not: web forms, older Windows
-          previews, some printers, and the HTML canvas in many browsers. The result is a photo
-          that looks fine on your phone and lands sideways everywhere else.
-        </p>
-        <p>
-          This tool rotates the actual pixels. It reads the orientation tag, applies it so you see
-          the picture the way your phone intended, lets you turn or mirror it further, and writes
-          a plain upright file with no tag to misread. It does all of that in your browser.
-        </p>
+      <Section id="overview" eyebrow="Overview" title="Should I rotate or mirror a backwards selfie?">
+        <p>If a sign behind you reads backwards, flip the photo horizontally. If the words run up the side of the screen, rotate the photo a quarter turn. Flipping vertically turns the top edge into the bottom edge.</p>
+        <p>Rotating 180° turns the photo upside down. It will not correct mirror writing. A quarter turn swaps width and height. If a form still expects a portrait, <Link href="/image-dimensions-checker/">check the rotated file against its required dimensions</Link>.</p>
+      </Section>
+
+      <Section id="example" eyebrow="Tested example" title="Turn a portrait into a landscape">
+        <p>In Chromium, one right turn changed an 800 × 1280 sample to 1280 × 800. The picture kept all four corners. A horizontal flip alone would keep the original width and height.</p>
+        <p><Link href="/image-cropper/">Crop unwanted edges after correcting the orientation.</Link></p>
       </Section>
 
       <Section id="how-it-works" eyebrow="How it works" title="What a quarter turn involves">
@@ -151,60 +146,6 @@ export default function RotateFlipPage() {
             'Images beyond roughly 100 megapixels are refused because the browser cannot usually allocate the canvas.',
           ]}
         />
-      </Section>
-
-      <Section id="why" eyebrow="Why use this" title="Why rotate here instead of relying on the tag">
-        <BenefitList
-          items={[
-            {
-              title: 'The fix is permanent',
-              detail:
-                'Because the pixels themselves are turned, the photo is upright in every program, including the ones that ignore orientation tags.',
-            },
-            {
-              title: 'What you see is what you get',
-              detail:
-                'The before and after previews are rendered from the actual decoded image, so a mismatch between your phone and the tool cannot hide.',
-            },
-            {
-              title: 'Quick to operate',
-              detail:
-                'Three buttons and two toggles. The preview updates immediately after each press.',
-            },
-            {
-              title: 'No upload',
-              detail:
-                'A rotation is a trivial amount of work; sending the file to a server for it would take longer than the rotation.',
-            },
-            {
-              title: 'Combines with the cropper',
-              detail:
-                'Turn it here, then crop it. Both tools run on the same device, so the round-trip is a download and a drop.',
-            },
-            {
-              title: 'Nothing left behind',
-              detail:
-                'No account, no history, no stored copy. The tab is the whole session.',
-            },
-          ]}
-        />
-      </Section>
-
-      <Section id="privacy" eyebrow="Privacy" title="What happens to the picture">
-        <p>
-          It is decoded into this tab, transformed on a canvas and encoded back into a file, all
-          on your device. No upload request is made in order to rotate it. Nothing is stored in
-          local storage, a cache or a cookie, and the decoded image is released when you load
-          another or close the page.
-        </p>
-        <p>
-          This page sets no cookies and runs no analytics. The host that served it can log the
-          request for the page — an IP address, a timestamp, a user-agent — which the{' '}
-          <Link href="/privacy/" className="text-signal underline underline-offset-2">
-            Privacy Policy
-          </Link>{' '}
-          spells out.
-        </p>
       </Section>
     </ToolPage>
   );

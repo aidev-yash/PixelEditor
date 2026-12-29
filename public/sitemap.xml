@@ -2,116 +2,208 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://pixeleditor.mrmanager.me/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://pixeleditor.mrmanager.me/about/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pixeleditor.mrmanager.me/privacy/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://pixeleditor.mrmanager.me/terms/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://pixeleditor.mrmanager.me/cookies/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://pixeleditor.mrmanager.me/image-resizer/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://pixeleditor.mrmanager.me/image-cropper/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://pixeleditor.mrmanager.me/rotate-flip-image/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://pixeleditor.mrmanager.me/image-compressor/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://pixeleditor.mrmanager.me/compress-image-to-100kb/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
     <loc>https://pixeleditor.mrmanager.me/jpg-to-png/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://pixeleditor.mrmanager.me/png-to-jpg/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://pixeleditor.mrmanager.me/jpg-to-webp/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://pixeleditor.mrmanager.me/png-to-webp/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://pixeleditor.mrmanager.me/webp-to-jpg/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://pixeleditor.mrmanager.me/image-dimensions-checker/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://pixeleditor.mrmanager.me/exif-remover/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://pixeleditor.mrmanager.me/batch-image-resizer/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://pixeleditor.mrmanager.me/batch-image-compressor/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://pixeleditor.mrmanager.me/batch-image-converter/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/15-kb-photo-size/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/resize-image-to-20kb/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/30-kb-photo-size/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/40-kb-photo-size/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/image-resizer-50kb/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/150kb-photo-size/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/resize-image-to-200kb/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/300kb-photo-size/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/500-kb-photo-size/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/2-mb-photo-size/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/tnpsc-photo-compressor/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/signature-size/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/gds-signature-size-converter/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/ssc-signature-size/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/uppsc-photo-and-signature-size/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/instagram-post-size-in-pixels/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/create-passport-size-photo/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/passport-size-photo-dimensions-in-cm/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/singapore-visa-photo-size/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/standard-photo-sizes/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/4-6-photo-size/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://pixeleditor.mrmanager.me/dpi-calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>

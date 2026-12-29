@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BenefitList, DefinitionList, LimitList, Section, Steps } from '@/components/content/Section';
+import { DefinitionList, LimitList, Section, Steps } from '@/components/content/Section';
 import { ToolPage } from '@/components/content/ToolPage';
 import { ExifTool } from '@/components/tools/ExifTool';
 import { toolMetadata, type FaqItem } from '@/lib/seo';
@@ -28,12 +28,12 @@ const FAQ: FaqItem[] = [
     a: 'Not for JPG, PNG or WebP. For those three the tool rewrites the container without the metadata blocks and copies the compressed picture data across byte for byte, so the pixels are identical to the original. Only for other formats does it fall back to re-encoding, and it tells you when that happens.',
   },
   {
-    q: 'What exactly is removed?',
-    a: 'EXIF, XMP, IPTC, Photoshop resource blocks, comments and the GPS block — everything the container holds that is not the picture itself. The colour profile is kept by default because it affects how colours display and says nothing about you; one toggle removes it too.',
+    q: 'Which information can be removed?',
+    a: 'The cleaner handles supported metadata blocks such as EXIF, GPS, IPTC, XMP and comments. You can keep the colour profile to preserve the way colours display. Inspect the saved file before sharing it.',
   },
   {
-    q: 'How do I know the metadata is actually gone?',
-    a: 'The tool reads the cleaned file back with the same parser it used on the original and reports what it finds. If tags remain it says how many rather than claiming success. That is a verification of what this parser can read, not a legal guarantee — for evidence-grade work, check the file in a dedicated forensic tool as well.',
+    q: 'Does removing tags hide what is visible in a photo?',
+    a: 'No. A face, a house number or a visible map remains in the image. Crop out those details before sharing, or keep the picture private.',
   },
   {
     q: 'Does social media strip metadata anyway?',
@@ -54,19 +54,14 @@ export default function ExifRemoverPage() {
       faq={FAQ}
       relatedIntro="Other pages that also write metadata-free output, and the checker that reads a file without changing it."
     >
-      <Section id="overview" eyebrow="Overview" title="See it first, then remove it">
-        <p>
-          A photograph is not only a picture. Cameras and phones write a second layer into the file:
-          the make and model, the lens, the shutter speed, the date and time to the second, the
-          software that last touched it, sometimes a copyright line, and — the one that matters most
-          — the exact coordinates where the shutter was pressed. None of it is visible when you look
-          at the image, and all of it travels with the file when you send it.
-        </p>
-        <p>
-          This page does two things in order. It shows you what is actually in your file, grouped and
-          labelled, with any GPS coordinates spelled out. Then it writes a copy without them, and
-          reads that copy back to check the removal worked.
-        </p>
+      <Section id="overview" eyebrow="Overview" title="Check what your photo reveals">
+        <p>Review the detected tags before sharing a photo. Location coordinates, a camera model or a timestamp can reveal more than you intended. Remove the metadata and review the second scan.</p>
+      </Section>
+
+      <Section id="example" eyebrow="Tested example" title="How can I check that GPS coordinates are gone?">
+        <p>A test JPG contained a sample camera maker and model. After removal, the downloaded file was 29,443 bytes instead of 29,517. An independent EXIF read found neither tag. This test covers those fields only. Visible street signs or text remain in the picture.</p>
+        <p><Link href="/image-cropper/">Crop visible personal details before sharing.</Link></p>
+        <p>Open the saved copy here again and inspect its location fields. A camera tag test alone cannot tell you whether a particular photo contains GPS data. If the file is still too large, <Link href="/image-compressor/">compress the cleaned copy</Link> and check the final download again.</p>
       </Section>
 
       <Section id="how-it-works" eyebrow="How it works" title="Inspect, clean, verify">
@@ -144,82 +139,6 @@ export default function ExifRemoverPage() {
             'A file already stripped by another tool will show zero tags. The clean copy is then simply a re-write with nothing to take out.',
           ]}
         />
-      </Section>
-
-      <Section id="example" eyebrow="Worked example" title="A phone photo before it goes into a listing">
-        <p>
-          A photo taken at home to sell a sofa online typically carries the phone make and model, the
-          lens, the exposure settings, the date and time, and coordinates accurate to a few metres.
-          Dropped here, the location group appears first with the latitude and longitude written out.
-          Cleaning removes every one of those blocks; the copy is usually 20 KB to 80 KB smaller
-          purely from the embedded thumbnail and tag data, and the picture is pixel for pixel the
-          same.
-        </p>
-        <p>
-          If the listing site also caps the file size, run the clean copy through the{' '}
-          <Link href="/image-compressor/" className="text-signal underline underline-offset-2">
-            compressor
-          </Link>{' '}
-          — its output carries no metadata either. To check a file without changing it, the{' '}
-          <Link href="/image-dimensions-checker/" className="text-signal underline underline-offset-2">
-            dimensions checker
-          </Link>{' '}
-          reads and reports only.
-        </p>
-      </Section>
-
-      <Section id="why" eyebrow="Why use this" title="Why clean here">
-        <BenefitList
-          items={[
-            {
-              title: 'You see it before you delete it',
-              detail:
-                'The tags are listed and grouped first. Knowing what your camera has been recording is worth as much as removing it.',
-            },
-            {
-              title: 'Pixels untouched',
-              detail:
-                'JPG, PNG and WebP are cleaned by rewriting the container, so the picture data is copied across exactly as it was.',
-            },
-            {
-              title: 'The claim is checked',
-              detail:
-                'The cleaned file is parsed again and the result reported honestly, including when tags remain.',
-            },
-            {
-              title: 'The file never leaves the device',
-              detail:
-                'Uploading a geotagged photo to a server in order to remove the geotag would defeat the purpose entirely.',
-            },
-            {
-              title: 'Colour handled sensibly',
-              detail:
-                'The colour profile is kept by default so cleaned photos do not come back looking washed out, with a toggle if you want it gone.',
-            },
-            {
-              title: 'No account, no watermark',
-              detail: 'Inspect and clean as many files as you like; nothing is gated or stamped.',
-            },
-          ]}
-        />
-      </Section>
-
-      <Section id="privacy" eyebrow="Privacy" title="The one page where this matters most">
-        <p>
-          The photo is read and rewritten in this tab. No upload request is made, the metadata is
-          parsed on your device, and nothing — not the file, not the coordinates, not the tag list —
-          is written to local storage, a cache or a cookie. Loading another image or closing the page
-          releases all of it.
-        </p>
-        <p>
-          The page sets no cookies and loads no analytics. The host that served it can log the page
-          request itself — IP address, timestamp, user agent — as every web host can. That is the
-          full extent of what happens, and the{' '}
-          <Link href="/privacy/" className="text-signal underline underline-offset-2">
-            Privacy Policy
-          </Link>{' '}
-          states it in the same terms rather than promising more.
-        </p>
       </Section>
     </ToolPage>
   );

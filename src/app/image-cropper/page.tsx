@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BenefitList, DefinitionList, LimitList, Section, Steps } from '@/components/content/Section';
+import { DefinitionList, LimitList, Section, Steps } from '@/components/content/Section';
 import { ToolPage } from '@/components/content/ToolPage';
 import { CropperTool } from '@/components/tools/CropperTool';
 import { toolMetadata, type FaqItem } from '@/lib/seo';
@@ -54,20 +54,13 @@ export default function ImageCropperPage() {
       faq={FAQ}
       relatedIntro="Cropping often comes just before a resize or a straightening. These are the tools for those steps."
     >
-      <Section id="overview" eyebrow="Overview" title="A crop tool with two equally exact inputs">
-        <p>
-          Cropping is the one image edit almost everyone needs and almost every tool gets slightly
-          wrong: the dragged frame lands a few pixels off, the exported size is not what the
-          numbers said, or the whole thing happens on a server that has now seen your photo. This
-          cropper keeps a single source of truth — the crop rectangle in image pixels — and lets
-          you set it either by dragging or by typing. Both paths write the same four numbers, so
-          the result is the same either way.
-        </p>
-        <p>
-          The work happens in your browser. The region you keep is copied out of the decoded
-          image onto a fresh canvas and encoded into the format you choose, and the download is
-          the only thing that leaves the tab.
-        </p>
+      <Section id="overview" eyebrow="Overview" title="Crop a photo to a square or an exact size">
+        <p>Choose 1:1 for a square and move the frame over the part you want to keep. For an exact crop, select Free and enter the width and height. X and Y set the top left corner.</p>
+      </Section>
+
+      <Section id="example" eyebrow="Tested example" title="How do I crop an 800 × 1280 photo to a centred square?">
+        <p>Set X to 0 and Y to 240. Enter 800 for both width and height. This removes 240 pixels above and below the square. In our Chromium test, selecting 1:1 and centring the frame produced the same 800 × 800 dimensions.</p>
+        <p>If your form needs 400 × 400, save the square, then <Link href="/image-resizer/">resize it to 400 pixels wide</Link>. You can <Link href="/image-dimensions-checker/">check the saved dimensions</Link> before submitting.</p>
       </Section>
 
       <Section id="how-it-works" eyebrow="How it works" title="From frame to file">
@@ -149,78 +142,6 @@ export default function ImageCropperPage() {
             'Animated files are cropped on their first frame only.',
           ]}
         />
-      </Section>
-
-      <Section id="example" eyebrow="Worked example" title="A 16:9 thumbnail from a landscape photo">
-        <p>
-          A 4032 × 3024 photograph is 4:3. Choosing <strong>16:9</strong> drops a 4032 × 2268 frame
-          across the full width, centred vertically. Dragging it up or down picks which band of
-          the picture survives; the width stays at 4032 because there is nowhere wider to go.
-          Downloading at this point gives a 16:9 image at full resolution.
-        </p>
-        <p>
-          If the destination needs exactly 1280 × 720, that is a resize rather than a crop: send
-          the result through the{' '}
-          <Link href="/image-resizer/" className="text-signal underline underline-offset-2">
-            image resizer
-          </Link>{' '}
-          with the width set to 1280 and the ratio locked. The height will come out at 720 because
-          the shape is already correct.
-        </p>
-      </Section>
-
-      <Section id="why" eyebrow="Why use this" title="Why crop here">
-        <BenefitList
-          items={[
-            {
-              title: 'Drag or type — same result',
-              detail:
-                'The frame and the number fields describe one rectangle. Whatever you set last wins, and the other view follows exactly.',
-            },
-            {
-              title: 'Pixel-exact',
-              detail:
-                'The output is the region you asked for, to the pixel. The readout reports the actual dimensions of the encoded file.',
-            },
-            {
-              title: 'Keyboard operable',
-              detail:
-                'The frame can be focused and nudged with arrow keys, and every field has a label, so the tool works without a pointer.',
-            },
-            {
-              title: 'No upload delay',
-              detail:
-                'The picture is decoded once on your device; moving the frame is instant because nothing has to be recomputed on a server.',
-            },
-            {
-              title: 'No account, no watermark',
-              detail:
-                'Nothing gates the download. The tool is the whole product.',
-            },
-            {
-              title: 'Private by construction',
-              detail:
-                'The tool has no upload path at all, so there is no server-side copy to worry about deleting later.',
-            },
-          ]}
-        />
-      </Section>
-
-      <Section id="privacy" eyebrow="Privacy" title="Where the photo goes while you crop it">
-        <p>
-          Nowhere. It is decoded into this tab’s memory, displayed, and the selected region is
-          copied to a new canvas and encoded there. No request carrying the image is made, and no
-          part of it is written to local storage, a cache or a cookie. Loading another file or
-          closing the tab releases it.
-        </p>
-        <p>
-          The page itself sets no cookies and runs no analytics. The server that served it can log
-          the page request — as any web host can — and the{' '}
-          <Link href="/privacy/" className="text-signal underline underline-offset-2">
-            Privacy Policy
-          </Link>{' '}
-          describes exactly what that means.
-        </p>
       </Section>
     </ToolPage>
   );

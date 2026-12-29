@@ -1,9 +1,10 @@
 'use client';
 
 import { useCallback, useMemo, useState } from 'react';
-import { addSuffix, formatBytes, formatDelta, replaceExtension } from '@/lib/format';
+import { byteBudget, addSuffix, formatBytes, formatDelta, replaceExtension } from '@/lib/format';
 import { FORMAT_EXTENSION } from '@/lib/image/encode';
 import type { OutputFormat, ProcessRequest, TargetFormat } from '@/lib/image/types';
+import { SizePresets } from './SizePresets';
 import { BatchWorkspace } from './BatchWorkspace';
 import { CautionNotice } from './ErrorNotice';
 import { Toggle } from './Fields';
@@ -26,9 +27,11 @@ export function BatchCompressTool() {
   const [allowDownscale, setAllowDownscale] = useState(true);
   const [format, setFormat] = useState<TargetFormat>('source');
 
-  const incomplete = mode === 'target' && !targetKb;
+  const budget = mode === 'target' ? byteBudget(targetKb) : undefined;
+  const incomplete = mode === 'target' && budget === undefined;
 
   const start = useCallback(() => {
+    if (incomplete || queue.running) return;
     void queue.run({
       request: (file): ProcessRequest => ({
         file,
@@ -36,7 +39,7 @@ export function BatchCompressTool() {
         format,
         quality: quality / 100,
         resize: { mode: 'none' },
-        targetBytes: mode === 'target' && targetKb ? targetKb * 1024 : undefined,
+        targetBytes: budget,
         allowDownscale: mode === 'target' ? allowDownscale : false,
       }),
       name: (file, result) => {
@@ -44,11 +47,6 @@ export function BatchCompressTool() {
         return addSuffix(replaceExtension(file.name, extension), '-compressed');
       },
       note: (result) => {
-        if (result.targetMet === false) {
-          return `Could not reach the target — smallest this file would encode to was ${formatBytes(
-            result.bytes,
-          )}.`;
-        }
         if (result.downscaled) {
           return `Reduced to ${result.width}×${result.height} to fit the target.`;
         }
@@ -58,14 +56,10 @@ export function BatchCompressTool() {
         return undefined;
       },
     });
-  }, [queue, format, quality, mode, targetKb, allowDownscale]);
+  }, [queue, format, quality, mode, budget, allowDownscale, incomplete]);
 
   const { stats, items } = queue;
 
-  const missed = useMemo(
-    () => items.filter((item) => item.status === 'done' && item.message).length,
-    [items],
-  );
   const grown = useMemo(
     () =>
       items.filter(
@@ -111,7 +105,13 @@ export function BatchCompressTool() {
       queue={queue}
       readouts={readouts}
       controls={
-        <>
+        <fieldset disabled={queue.running || queue.zipping} onChangeCapture={queue.resetResults} className="min-w-0 space-y-4">
+          <legend className="sr-only">Compression settings</legend>
+          <SizePresets value={mode === 'target' ? targetKb : null} onPick={(n) => {
+            queue.resetResults();
+            setMode('target');
+            setTargetKb(n);
+          }} />
           <ControlGroup title="Compress by">
             <SegmentedControl<Mode>
               legend="Compression mode"
@@ -148,7 +148,7 @@ export function BatchCompressTool() {
                 min={5}
                 max={20000}
                 suffix="KB"
-                hint="Each file is encoded several times to find the quality that lands under this. A batch in target mode takes noticeably longer."
+                hint="Each file must be under this limit. 1 KB = 1,000 bytes. Enter 5 to 20,000 KB."
               />
               <Toggle
                 label="Reduce dimensions if needed"
@@ -168,21 +168,14 @@ export function BatchCompressTool() {
               hint="WebP usually reaches a given size at higher visual quality than JPG."
             />
           </ControlGroup>
-        </>
+        </fieldset>
       }
       notes={
         <>
           {mode === 'target' && stats.pending > 0 ? (
             <CautionNotice message="Target mode encodes each file repeatedly to search for the right quality, so expect this to run slower than quality mode." />
           ) : null}
-          {missed > 0 ? (
-            <CautionNotice
-              message={`${missed} ${
-                missed === 1 ? 'file has' : 'files have'
-              } a remark under the filename — some could not meet the target, or came out no smaller than the original.`}
-            />
-          ) : null}
-          {grown > 0 && missed === 0 ? (
+          {grown > 0 ? (
             <CautionNotice
               message={`${grown} ${
                 grown === 1 ? 'file is' : 'files are'

@@ -1,7 +1,8 @@
+import { withJpegDensity } from './jpegDensity';
 import { releaseCanvas } from './canvas';
 import { decodeImage, probeAlpha, sniffType } from './decode';
 import { encode, encodeToTarget, isLossy, resolveSourceFormat } from './encode';
-import { applyOrientation, computeTargetSize, drawResized, normaliseCrop } from './resize';
+import { applyOrientation, computeTargetSize, drawPadded, drawResized, normaliseCrop } from './resize';
 import { ImageError, type ImageFacts, type ProcessRequest, type ProcessResult } from './types';
 
 /**
@@ -55,13 +56,19 @@ export async function runProcess(request: ProcessRequest): Promise<ProcessResult
     const background = format === 'image/jpeg' ? request.background || '#ffffff' : undefined;
 
     const base = computeTargetSize(crop.width, crop.height, request.resize);
+    if (![base.width, base.height].every(n => Number.isSafeInteger(n) && n > 0) ||
+        base.width * base.height > MAX_PIXELS || Math.max(base.width, base.height) > 32767) {
+      throw new ImageError('This output is too large. Reduce the width or height.');
+    }
     let width = base.width;
     let height = base.height;
     let downscaled = false;
     let attempt = 0;
 
     for (;;) {
-      const resizedCanvas = drawResized(decoded.source, crop, width, height, background);
+      const resizedCanvas = request.padToFit && format === 'image/jpeg'
+        ? drawPadded(decoded.source, crop, width, height)
+        : drawResized(decoded.source, crop, width, height, background);
       const canvas = applyOrientation(
         resizedCanvas,
         {
@@ -75,29 +82,34 @@ export async function runProcess(request: ProcessRequest): Promise<ProcessResult
       const outputWidth = canvas.width;
       const outputHeight = canvas.height;
 
+      const canShrink = request.allowDownscale && request.resize?.mode !== 'exact' &&
+        attempt < 16 && Math.min(width, height) > 1 && Math.max(width, height) > 64;
       let blob: Blob;
       let quality: number | undefined;
       let targetMet: boolean | undefined;
 
-      if (request.targetBytes && request.targetBytes > 0) {
-        const search = await encodeToTarget(canvas, format, request.targetBytes);
-        blob = search.blob;
-        quality = search.quality;
-        targetMet = search.met;
-      } else {
-        blob = await encode(canvas, format, request.quality, request.lossless);
-        quality = isLossy(format) ? request.quality : undefined;
+      try {
+        if (request.targetBytes !== undefined) {
+          // Prefer legible pixels over the very lowest quality when resizing is allowed.
+          const search = await encodeToTarget(canvas, format, request.targetBytes, 8,
+            canShrink ? 0.45 : 0.05, request.jpegDpi ? 1 : 0.92);
+          blob = search.blob;
+          quality = isLossy(format) ? search.quality : undefined;
+          targetMet = blob.size <= request.targetBytes;
+        } else {
+          blob = await encode(canvas, format, request.quality, request.lossless);
+          quality = isLossy(format) ? request.quality : undefined;
+        }
+      } finally {
+        releaseCanvas(canvas);
       }
 
-      releaseCanvas(canvas);
+      if (format === 'image/jpeg' && request.jpegDpi) {
+        blob = await withJpegDensity(blob, request.jpegDpi);
+        if (request.targetBytes !== undefined) targetMet = blob.size <= request.targetBytes;
+      }
 
-      const giveUp =
-        targetMet !== false ||
-        !request.allowDownscale ||
-        attempt >= 4 ||
-        (outputWidth <= 64 && outputHeight <= 64);
-
-      if (giveUp) {
+      if (targetMet !== false || !canShrink) {
         return {
           name: request.name,
           blob,
@@ -118,8 +130,9 @@ export async function runProcess(request: ProcessRequest): Promise<ProcessResult
       // allowed shrinking, so step the dimensions down and try again.
       attempt += 1;
       downscaled = true;
-      width = Math.max(32, Math.round(width * 0.8));
-      height = Math.max(32, Math.round(height * 0.8));
+      const scale = Math.pow(0.8, attempt);
+      width = Math.max(1, Math.round(base.width * scale));
+      height = Math.max(1, Math.round(base.height * scale));
     }
   } finally {
     decoded.close();

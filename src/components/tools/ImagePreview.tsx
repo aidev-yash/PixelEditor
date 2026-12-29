@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 /**
  * A single preview pane. Object URLs point at in-memory blobs, so next/image
@@ -48,7 +48,7 @@ export function PreviewFrame({
   );
 }
 
-/** Side-by-side original and result. Stacks on small screens. */
+/** Side-by-side original and result. One switchable frame on small screens. */
 export function BeforeAfter({
   beforeSrc,
   afterSrc,
@@ -62,8 +62,14 @@ export function BeforeAfter({
   afterMeta?: string;
   alt: string;
 }) {
+  const [original, setOriginal] = useState(false);
+  const showOriginal = original || !afterSrc;
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
+    <div className="comparison grid gap-4 sm:grid-cols-2" data-view={showOriginal ? 'original' : 'result'}>
+      <div className="compare-buttons" role="group" aria-label="Preview">
+        <button type="button" aria-pressed={showOriginal} onClick={() => setOriginal(true)}>Original</button>
+        <button type="button" disabled={!afterSrc} aria-pressed={!showOriginal} onClick={() => setOriginal(false)}>Result</button>
+      </div>
       <PreviewFrame src={beforeSrc} alt={`Original: ${alt}`} label="Before" meta={beforeMeta} />
       {afterSrc ? (
         <PreviewFrame src={afterSrc} alt={`Result: ${alt}`} label="After" meta={afterMeta} />

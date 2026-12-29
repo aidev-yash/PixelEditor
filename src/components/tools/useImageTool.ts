@@ -27,6 +27,7 @@ export function useSingleImage() {
   const [image, setImage] = useState<LoadedImage | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const generation = useRef(0);
   const urlRef = useRef<string | null>(null);
 
   const release = useCallback(() => {
@@ -36,31 +37,34 @@ export function useSingleImage() {
     }
   }, []);
 
-  useEffect(() => release, [release]);
+  useEffect(() => () => { generation.current++; release(); }, [release]);
 
   const load = useCallback(
     async (files: File[]) => {
       const file = files[0];
       if (!file) return;
+      const ticket = ++generation.current;
       setLoading(true);
       setError(null);
       try {
         const facts = await inspect(file);
+        if (generation.current !== ticket) return;
         release();
         const url = URL.createObjectURL(file);
         urlRef.current = url;
         setImage({ file, facts, url });
       } catch (thrown) {
-        setImage(null);
-        setError(describeError(thrown));
+        if (generation.current === ticket) setError(describeError(thrown));
       } finally {
-        setLoading(false);
+        if (generation.current === ticket) setLoading(false);
       }
     },
     [release],
   );
 
   const clear = useCallback(() => {
+    generation.current++;
+    setLoading(false);
     release();
     setImage(null);
     setError(null);
@@ -145,4 +149,35 @@ export function useDebounced(callback: () => void, delay: number, deps: unknown[
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [delay, ...deps]);
+}
+
+/** A result belongs to one exact settings object, even during the debounce delay. */
+export function useEdit(request: ProcessRequest | null) {
+  const [done, setDone] = useState<{
+    request: ProcessRequest;
+    result?: ProcessResult;
+    error?: string;
+  } | null>(null);
+  const tail = useRef(Promise.resolve());
+  useEffect(() => {
+    let current = true;
+    setDone(null);
+    if (!request) return;
+    const timer = window.setTimeout(() => {
+      tail.current = tail.current.then(async () => {
+        if (!current) return;
+        try {
+          const result = await processImage(request);
+          if (current) setDone({ request, result });
+        } catch (error) {
+          if (current) setDone({ request, error: describeError(error) });
+        }
+      });
+    }, 180);
+    return () => {
+      current = false;
+      window.clearTimeout(timer);
+    };
+  }, [request]);
+  return done?.request === request ? done : null;
 }

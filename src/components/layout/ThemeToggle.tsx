@@ -2,36 +2,53 @@
 
 import { useEffect, useState } from 'react';
 
+const storageKey = 'pixeleditor.theme';
+type Theme = 'light' | 'dark';
+
+function applyTheme(theme: Theme) {
+  const root = document.documentElement;
+  root.dataset.theme = theme;
+  root.classList.toggle('dark', theme === 'dark');
+  const color = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (color) color.content = theme === 'dark' ? '#0b0f15' : '#f5f6f7';
+}
+
 export function ThemeToggle() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
-    const isDark =
-      document.documentElement.classList.contains('dark') ||
-      (!localStorage.getItem('pixeleditor-theme') &&
-        window.matchMedia('(prefers-color-scheme: dark)').matches);
-
-    setTheme(isDark ? 'dark' : 'light');
+    const sync = () => {
+      let next: Theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      try {
+        next = localStorage.getItem(storageKey) === 'dark' ? 'dark' : 'light';
+      } catch {
+        // Keep the current page usable when browser storage is blocked.
+      }
+      applyTheme(next);
+      setTheme(next);
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === storageKey || event.key === null) sync();
+    };
+    sync();
+    window.addEventListener('storage', onStorage);
+    window.addEventListener('pageshow', sync);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('pageshow', sync);
+    };
   }, []);
 
   const toggleTheme = () => {
-    const nextTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(nextTheme);
-
-    if (nextTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-      document.documentElement.setAttribute('data-theme', 'dark');
-      try {
-        localStorage.setItem('pixeleditor-theme', 'dark');
-      } catch {}
-    } else {
-      document.documentElement.classList.remove('dark');
-      document.documentElement.setAttribute('data-theme', 'light');
-      try {
-        localStorage.setItem('pixeleditor-theme', 'light');
-      } catch {}
+    const next = theme === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+    setTheme(next);
+    try {
+      localStorage.setItem(storageKey, next);
+    } catch {
+      // Private browsing may allow reads but reject writes.
     }
   };
 
@@ -41,7 +58,7 @@ export function ThemeToggle() {
       <button
         type="button"
         aria-label="Toggle theme"
-        className="flex h-9 w-9 items-center justify-center rounded-sm border border-transparent p-1.5 text-ink-muted transition-colors hover:border-rule hover:bg-paper hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal"
+        className="theme-toggle flex h-9 w-9 items-center justify-center rounded-full p-1.5 text-ink-muted transition-colors hover:text-ink"
       >
         <span className="h-4 w-4" />
       </button>
@@ -55,8 +72,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="flex h-9 w-9 items-center justify-center rounded-sm border border-transparent p-1.5 text-ink-muted transition-colors hover:border-rule hover:bg-paper hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal"
+      className="theme-toggle flex h-9 w-9 items-center justify-center rounded-full p-1.5 text-ink-muted transition-colors hover:text-ink"
     >
       {isDark ? (
         // Sun icon for switching back to light mode

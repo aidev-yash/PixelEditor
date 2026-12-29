@@ -33,6 +33,10 @@ export interface ProcessRequest {
   /** 0.01–1. Ignored for PNG and for lossless WebP. */
   quality: number;
   resize?: ResizeSpec;
+  /** Centre the entire image on a fixed white JPEG canvas, preserving its ratio. */
+  padToFit?: boolean;
+  /** Optional print density for a newly encoded JPEG. */
+  jpegDpi?: number;
   crop?: CropRect;
   rotate?: 0 | 90 | 180 | 270;
   flipHorizontal?: boolean;

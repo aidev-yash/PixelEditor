@@ -12,7 +12,7 @@ export function SiteHeader() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/favicon.svg"
+            src="/icon-96.png"
             alt={`${BRAND} Logo`}
             width={28}
             height={28}

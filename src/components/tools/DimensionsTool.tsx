@@ -11,7 +11,9 @@ import {
 } from '@/lib/format';
 import { inspect } from '@/lib/image/pipeline';
 import type { ImageFacts } from '@/lib/image/types';
+import { RequirementCheck } from './RequirementCheck';
 import { Button } from './Button';
+import { ExtraMenu } from './ExtraMenu';
 import { DropZone } from './DropZone';
 import { CautionNotice, ErrorNotice } from './ErrorNotice';
 import { PreviewFrame } from './ImagePreview';
@@ -213,6 +215,8 @@ export function DimensionsTool() {
 
           {error ? <ErrorNotice message={error} onDismiss={() => setError(null)} /> : null}
 
+          <RequirementCheck entries={entries} formats={TYPE_LABEL} />
+
           <WorkspaceSplit
             controls={
               <>
@@ -401,6 +405,7 @@ export function DimensionsTool() {
           />
         </div>
       )}
+      {entries.length > 0 && <ExtraMenu parent="image-dimensions-checker" />}
     </WorkspacePanel>
   );
 }

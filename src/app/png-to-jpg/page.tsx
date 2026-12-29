@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BenefitList, DefinitionList, LimitList, Section, Steps } from '@/components/content/Section';
+import { DefinitionList, LimitList, Section, Steps } from '@/components/content/Section';
 import { ToolPage } from '@/components/content/ToolPage';
 import { ConvertTool } from '@/components/tools/ConvertTool';
 import { toolMetadata, type FaqItem } from '@/lib/seo';
@@ -20,8 +20,8 @@ const FEATURES = [
 
 const FAQ: FaqItem[] = [
   {
-    q: 'What happens to transparency when I convert PNG to JPG?',
-    a: 'It is flattened. JPG has no alpha channel, so every transparent or semi-transparent pixel is blended onto the background colour you choose — white by default. The tool detects an alpha channel in the source and warns you before you download, so a logo with a see-through background does not surprise you with a white box.',
+    q: 'Can I make the JPG transparent again?',
+    a: 'The background becomes part of the JPG. Keep the original PNG so you can choose another colour or reuse the transparent version later.',
   },
   {
     q: 'What quality should I use for PNG to JPG?',
@@ -61,20 +61,14 @@ export default function PngToJpgPage() {
       faq={FAQ}
       relatedIntro="If a smaller file is the real goal, or you need to keep transparency, these are the pages to try next."
     >
-      <Section id="overview" eyebrow="Overview" title="Trading exactness for size">
-        <p>
-          A PNG stores every pixel faithfully, which is exactly what you want for a logo and
-          exactly what you do not want for a 6 MB screenshot of a photograph. Converting to JPG
-          swaps that faithfulness for a file a fifth of the size or smaller. The two things that
-          go wrong in the swap are transparency, which JPG cannot hold, and quality, which JPG
-          discards — so this page puts both decisions in front of you rather than making them
-          silently.
-        </p>
-        <p>
-          The conversion runs in your browser. You see the source size, the output size at the
-          quality you pick, and a warning if the PNG had transparent areas that are about to
-          become a solid colour.
-        </p>
+      <Section id="overview" eyebrow="Overview" title="What happens to transparent areas when I save a JPG?">
+        <p>JPG needs a solid colour behind transparent pixels. Choose the background before downloading. For a logo on a white page, try white and inspect the outline at its final size.</p>
+        <p>If the image must sit on several backgrounds, keep the original PNG or <Link href="/png-to-webp/">save a transparent WebP</Link>.</p>
+      </Section>
+
+      <Section id="example" eyebrow="Tested example" title="When JPG makes a graphic larger">
+        <p>In Chromium, a simple 800 × 1280 PNG illustration took 10,225 bytes. At quality 85 the JPG took 18,067 bytes. Smooth areas and sharp edges can favour PNG. Only use the larger file if JPG is required.</p>
+        <p>For a strict upload limit, <Link href="/image-compressor/">check the JPG against a KB limit</Link>.</p>
       </Section>
 
       <Section id="how-it-works" eyebrow="How it works" title="From PNG to JPG in the browser">
@@ -146,76 +140,6 @@ export default function PngToJpgPage() {
             'Images beyond roughly 100 megapixels are refused because the canvas cannot usually be allocated.',
           ]}
         />
-      </Section>
-
-      <Section id="example" eyebrow="Worked example" title="A 5.6 MB screenshot to a 480 KB email attachment">
-        <p>
-          A full-screen screenshot of a photo-heavy web page saved as PNG easily reaches 5 MB —
-          far too much for an email thread. Dropped here at quality 85, the same image typically
-          comes out between 350 KB and 600 KB with no visible change to the photographs in it.
-          The small text in the browser chrome softens very slightly, which is the trade-off
-          being made.
-        </p>
-        <p>
-          If that softening matters — a screenshot of code, say — the better route is the{' '}
-          <Link href="/png-to-webp/" className="text-signal underline underline-offset-2">
-            PNG to WebP converter
-          </Link>{' '}
-          in lossless mode, which keeps every pixel and still lands well under the PNG size for
-          most screenshots.
-        </p>
-      </Section>
-
-      <Section id="why" eyebrow="Why use this" title="Why convert here">
-        <BenefitList
-          items={[
-            {
-              title: 'Transparency is not a surprise',
-              detail:
-                'The tool reads the PNG header for an alpha channel and warns before you download, instead of leaving you to discover a white rectangle later.',
-            },
-            {
-              title: 'Live size feedback',
-              detail:
-                'Move the quality slider and the output byte count follows. The number is the real encoded size, not a projection.',
-            },
-            {
-              title: 'Background you choose',
-              detail:
-                'White is not always right. Pick the colour that matches the page or document the JPG is going into.',
-            },
-            {
-              title: 'Nothing leaves the tab',
-              detail:
-                'A screenshot of a private dashboard is exactly the kind of file that should not be uploaded to convert. Here it is not.',
-            },
-            {
-              title: 'Warns when JPG is the wrong choice',
-              detail:
-                'If the output grows, the tool says so. Flat graphics are better left as PNG or written as WebP.',
-            },
-            {
-              title: 'No signup, no watermark',
-              detail: 'The conversion is the whole product. Nothing is stamped on the result.',
-            },
-          ]}
-        />
-      </Section>
-
-      <Section id="privacy" eyebrow="Privacy" title="Where the conversion runs">
-        <p>
-          In this tab, on your device. The PNG is decoded, flattened and encoded as JPEG in
-          memory; no upload request is made to do it. Nothing is written to local storage, a cache
-          or a cookie, and closing the page releases everything.
-        </p>
-        <p>
-          No cookies are set and no analytics run. The server that delivered this page can log the
-          request for the page — as any host can — and the{' '}
-          <Link href="/privacy/" className="text-signal underline underline-offset-2">
-            Privacy Policy
-          </Link>{' '}
-          describes exactly that.
-        </p>
       </Section>
     </ToolPage>
   );

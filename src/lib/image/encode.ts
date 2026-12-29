@@ -63,27 +63,27 @@ export async function encodeToTarget(
   canvas: AnyCanvas,
   format: OutputFormat,
   targetBytes: number,
-  maxPasses = 7,
+  maxPasses = 8,
+  floor = 0.05,
+  ceiling = 0.92,
 ): Promise<TargetSearchResult> {
   if (!isLossy(format)) {
     const blob = await encode(canvas, format, 1);
     return { blob, quality: 1, met: blob.size <= targetBytes, passes: 1 };
   }
 
-  const ceiling = 0.92;
-  const floor = 0.05;
   let passes = 0;
-
-  const high = await encode(canvas, format, ceiling);
-  passes += 1;
-  if (high.size <= targetBytes) {
-    return { blob: high, quality: ceiling, met: true, passes };
-  }
 
   const low = await encode(canvas, format, floor);
   passes += 1;
   if (low.size > targetBytes) {
     return { blob: low, quality: floor, met: false, passes };
+  }
+
+  const high = await encode(canvas, format, ceiling);
+  passes += 1;
+  if (high.size <= targetBytes) {
+    return { blob: high, quality: ceiling, met: true, passes };
   }
 
   let lo = floor;

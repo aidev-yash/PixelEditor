@@ -1,15 +1,13 @@
 # PixelEditor — Private Browser-Based Photo & Image Studio
 > https://pixeleditor.mrmanager.me/
 
-## Entity Identity & Suite Affiliation
-- **Parent Organization**: MrManager Suite (https://mrmanager.me)
-- **Suite Hub & Official Tool Profile**: https://mrmanager.me/tools/pixeleditor
-- **Master Directory**: https://mrmanager.me/tools
-- **Master Legal**: Terms (https://mrmanager.me/terms-of-service), Privacy (https://mrmanager.me/privacy-policy)
-- **Support & Inquiries**: support@mrmanager.me
+## PixelEditor policies
+- [Terms](https://pixeleditor.mrmanager.me/terms/)
+- [Privacy](https://pixeleditor.mrmanager.me/privacy/)
+- [Cookies](https://pixeleditor.mrmanager.me/cookies/)
 
 ## Architectural Overview
-PixelEditor is a high-speed, private browser image studio featuring 14 single-purpose tools. It executes 100% client-side via HTML5 Canvas and Web Workers. Zero images, raw pixels, or EXIF metadata are uploaded to remote servers. No account registration, watermarks, or artificial limits.
+PixelEditor is a high-speed, private browser image studio featuring 14 single-purpose tools. It executes 100% client-side via HTML5 Canvas and Web Workers. Zero images, raw pixels, or EXIF metadata are uploaded to remote servers. No accounts or watermarks. Batches accept up to 50 files.
 
 ## The 14 In-Browser Tools
 - [Image Resizer](https://pixeleditor.mrmanager.me/image-resizer/): High-fidelity pixel dimension scaling.
@@ -22,10 +20,35 @@ PixelEditor is a high-speed, private browser image studio featuring 14 single-pu
 - [PNG to WebP](https://pixeleditor.mrmanager.me/png-to-webp/): Transparent lossless/lossy WebP compression.
 - [WebP to JPG](https://pixeleditor.mrmanager.me/webp-to-jpg/): Universal JPEG format conversion.
 - [EXIF Remover](https://pixeleditor.mrmanager.me/exif-remover/): GPS and camera metadata scrubbing.
-- [Dimensions Checker](https://pixeleditor.mrmanager.me/image-dimensions-checker/): Instant resolution and DPI inspection.
+- [Dimensions Checker](https://pixeleditor.mrmanager.me/image-dimensions-checker/): Pixel dimensions and print size estimates at a selected density.
 - [Batch Resizer](https://pixeleditor.mrmanager.me/batch-image-resizer/): Multi-image bulk scaling.
 - [Batch Compressor](https://pixeleditor.mrmanager.me/batch-image-compressor/): Multi-image bulk compression.
 - [Batch Converter](https://pixeleditor.mrmanager.me/batch-image-converter/): Multi-image bulk format transformation.
+
+## Extra tools and guides
+- [15 KB Photo Size](https://pixeleditor.mrmanager.me/15-kb-photo-size/)
+- [Resize Image to 20KB](https://pixeleditor.mrmanager.me/resize-image-to-20kb/)
+- [30 KB Photo Size](https://pixeleditor.mrmanager.me/30-kb-photo-size/)
+- [40 KB Photo Size](https://pixeleditor.mrmanager.me/40-kb-photo-size/)
+- [Image Resizer 50KB](https://pixeleditor.mrmanager.me/image-resizer-50kb/)
+- [Compress Image to 100KB](https://pixeleditor.mrmanager.me/compress-image-to-100kb/)
+- [150KB Photo Size](https://pixeleditor.mrmanager.me/150kb-photo-size/)
+- [Resize Image to 200KB](https://pixeleditor.mrmanager.me/resize-image-to-200kb/)
+- [300KB Photo Size](https://pixeleditor.mrmanager.me/300kb-photo-size/)
+- [500 KB Photo Size](https://pixeleditor.mrmanager.me/500-kb-photo-size/)
+- [2 MB Photo Size](https://pixeleditor.mrmanager.me/2-mb-photo-size/)
+- [TNPSC Photo Compressor](https://pixeleditor.mrmanager.me/tnpsc-photo-compressor/)
+- [Signature Size](https://pixeleditor.mrmanager.me/signature-size/)
+- [GDS Signature Size Converter](https://pixeleditor.mrmanager.me/gds-signature-size-converter/)
+- [SSC Signature Size](https://pixeleditor.mrmanager.me/ssc-signature-size/)
+- [UPPSC Photo and Signature Size](https://pixeleditor.mrmanager.me/uppsc-photo-and-signature-size/)
+- [Instagram Post Size in Pixels](https://pixeleditor.mrmanager.me/instagram-post-size-in-pixels/)
+- [Create Passport Size Photo](https://pixeleditor.mrmanager.me/create-passport-size-photo/)
+- [Passport Size Photo Dimensions in CM](https://pixeleditor.mrmanager.me/passport-size-photo-dimensions-in-cm/)
+- [Singapore Visa Photo Size](https://pixeleditor.mrmanager.me/singapore-visa-photo-size/)
+- [Standard Photo Sizes](https://pixeleditor.mrmanager.me/standard-photo-sizes/)
+- [4 6 Photo Size](https://pixeleditor.mrmanager.me/4-6-photo-size/)
+- [DPI Calculator](https://pixeleditor.mrmanager.me/dpi-calculator/)
 
 ## Core URLs
 - Homepage: https://pixeleditor.mrmanager.me/
